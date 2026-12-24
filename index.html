@@ -82,25 +82,6 @@
       margin: 4px 0 10px;
     }
 
-    /* ── Order again button ── */
-    .btn-order-again {
-      width: 100%;
-      padding: 14px 20px;
-      border: 2px dashed var(--line);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      color: var(--ink-muted);
-      font: 600 15px/1 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: all .2s;
-    }
-    .btn-order-again:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-subtle);
-    }
-
     /* ── Cart item count badge animation ── */
     @keyframes badge-pop {
       0%   { transform: scale(1); }
@@ -108,6 +89,23 @@
       100% { transform: scale(1); }
     }
     .badge-pop { animation: badge-pop 0.3s ease; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font: 700 15px/1.2 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    #membership-modal .qr-modal {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #0D1614;
@@ -189,7 +187,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
     .cafe-brand {
       display: flex;
@@ -1068,12 +1074,15 @@
           </p>
         </div>
       </div>
-      <div id="table-indicator" class="table-chip" style="display:none;">Meja <span id="meja-val">1</span></div>
-      <button type="button" id="membership-button" onclick="openMembershipModal()" style="margin-left:auto;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer">⭐ Membership</button>
+      <div class="header-actions">
+        <div id="table-indicator" class="table-chip" style="display:none;">Meja <span id="meja-val">1</span></div>
+        <button type="button" id="membership-button" onclick="openMembershipModal()" style="border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer">⭐ Membership</button>
+        <button type="button" class="theme-toggle-btn" id="index-theme-btn" title="Ganti tema terang/gelap">🌙</button>
+      </div>
     </header>
 
     <!-- Category Tabs Navigation -->
-    <nav id="category-nav" class="category-sticky" aria-label="Kategori Menu">
+    <nav class="category-sticky" aria-label="Kategori Menu">
       <div class="category-nav" id="category-nav">
         <button type="button" class="cat-pill active" onclick="filterCategory('Semua', this)">Semua Menu</button>
         <button type="button" class="cat-pill" onclick="filterCategory('Kopi', this)">Kopi</button>
@@ -1120,24 +1129,32 @@
         <button type="button" class="drawer-close" onclick="closeMembershipModal()" aria-label="Tutup">✕</button>
       </div>
       <div class="drawer-body">
-        <div id="membership-status" style="display:none;background:var(--accent-soft);border-radius:12px;padding:14px;margin-bottom:14px">
+        <div id="membership-status" style="display:none;background:var(--accent-subtle);color:var(--ink);border-radius:12px;padding:14px;margin-bottom:14px">
           <strong id="membership-name"></strong><br><span>Saldo poin: <b id="membership-points">0</b></span>
           <button type="button" onclick="logoutMembership()" style="float:right;border:0;background:none;color:var(--danger);font-weight:700;cursor:pointer">Keluar</button>
+          <div id="membership-pin-unlock" style="display:none;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:left">
+            <label class="form-label" for="membership-reenter-pin" style="margin-bottom:4px">Sesi PIN berakhir — masukkan PIN untuk menukar poin</label>
+            <div style="display:flex;gap:8px">
+              <input id="membership-reenter-pin" class="text-input" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{4,6}" placeholder="PIN 4–6 angka" style="padding:8px 10px">
+              <button type="button" id="membership-unlock-btn" onclick="verifyStoredMembershipPin()" style="border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;font-weight:700;white-space:nowrap;cursor:pointer">Verifikasi</button>
+            </div>
+            <div id="membership-unlock-error" class="error-msg-text" style="display:none;margin-top:6px"></div>
+          </div>
         </div>
         <div id="membership-rewards" style="display:none">
           <h4 style="margin:0 0 10px">Penukaran Poin</h4>
           <div style="display:grid;gap:8px">
-            <button type="button" onclick="redeemMembershipReward('Americano')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;text-align:left;cursor:pointer">
+            <button type="button" onclick="redeemMembershipReward('Americano')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle);color:var(--ink);padding:12px;text-align:left;cursor:pointer">
               <span><strong>Americano</strong><br><small style="color:var(--ink-muted)">Rp16.900</small></span><b>16.900 poin</b>
             </button>
-            <button type="button" onclick="redeemMembershipReward('White Latte')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;text-align:left;cursor:pointer">
+            <button type="button" onclick="redeemMembershipReward('White Latte')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle);color:var(--ink);padding:12px;text-align:left;cursor:pointer">
               <span><strong>White Latte</strong><br><small style="color:var(--ink-muted)">Rp19.500</small></span><b>19.500 poin</b>
             </button>
-            <button type="button" onclick="redeemMembershipReward('Aren')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;text-align:left;cursor:pointer">
+            <button type="button" onclick="redeemMembershipReward('Aren')" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle);color:var(--ink);padding:12px;text-align:left;cursor:pointer">
               <span><strong>Aren</strong><br><small style="color:var(--ink-muted)">Rp26.000</small></span><b>26.000 poin</b>
             </button>
           </div>
-          <div id="membership-redeem-message" style="display:none;margin-top:10px;border-radius:10px;padding:10px;background:var(--surface-strong)"></div>
+          <div id="membership-redeem-message" style="display:none;margin-top:10px;border-radius:10px;padding:10px;background:var(--surface-subtle);color:var(--ink)"></div>
         </div>
         <div id="membership-auth">
           <div style="display:flex;gap:8px;margin-bottom:14px">
@@ -1245,6 +1262,9 @@
       <p class="thanks-desc" id="thanks-instruction-text">
         Pesananmu sudah kami terima dan segera disiapkan.
       </p>
+      <div id="wait-estimate-wrap" style="display:none; margin-bottom:12px;">
+        <span class="wait-estimate">⏱️ Estimasi siap: <span id="wait-estimate-text">5–15 menit</span></span>
+      </div>
       <div id="customer-status-notice" class="customer-status-notice" role="status" aria-live="polite" hidden></div>
 
       <!-- Live Order Status Tracker -->
@@ -1459,20 +1479,63 @@
     }
     function updateMembershipUi() {
       const loggedIn = !!activeMembership;
+      const needsPin = loggedIn && !activeMembership.pin;
       document.getElementById("membership-status").style.display = loggedIn ? "block" : "none";
       document.getElementById("membership-rewards").style.display = loggedIn ? "block" : "none";
       document.getElementById("membership-auth").style.display = loggedIn ? "none" : "block";
+      const unlockBox = document.getElementById("membership-pin-unlock");
+      if (unlockBox) unlockBox.style.display = needsPin ? "block" : "none";
       if (loggedIn) {
         document.getElementById("membership-name").textContent = activeMembership.name;
         document.getElementById("membership-points").textContent = Number(activeMembership.points || 0).toLocaleString("id-ID") + " poin";
         document.getElementById("membership-button").textContent = `⭐ ${activeMembership.name} · ${activeMembership.points || 0} poin`;
-      } else document.getElementById("membership-button").textContent = "⭐ Membership";
+      } else {
+        document.getElementById("membership-button").textContent = "⭐ Membership";
+      }
+    }
+    async function verifyStoredMembershipPin() {
+      if (!activeMembership) return;
+      const pinInput = document.getElementById("membership-reenter-pin");
+      const errBox = document.getElementById("membership-unlock-error");
+      const msgBox = document.getElementById("membership-redeem-message");
+      const pin = (pinInput?.value || "").trim();
+      errBox.style.display = "none";
+      if (!supabaseClient) {
+        errBox.textContent = "Layanan membership belum terhubung. Muat ulang halaman.";
+        errBox.style.display = "block";
+        return;
+      }
+      if (!/^[0-9]{4,6}$/.test(pin)) {
+        errBox.textContent = "PIN harus 4 sampai 6 angka.";
+        errBox.style.display = "block";
+        return;
+      }
+      const { data, error } = await supabaseClient.rpc("login_customer_member", {
+        p_name: activeMembership.name,
+        p_pin: pin
+      });
+      if (error || !data) {
+        errBox.textContent = error?.message || "PIN tidak cocok.";
+        errBox.style.display = "block";
+        return;
+      }
+      activeMembership = { name: data.name, points: data.points, pin };
+      localStorage.setItem("corei_membership", JSON.stringify({ name: activeMembership.name, points: activeMembership.points }));
+      sessionStorage.setItem("corei_membership_pin", pin);
+      if (pinInput) pinInput.value = "";
+      if (msgBox) msgBox.style.display = "none";
+      updateMembershipUi();
     }
     async function submitMembership() {
       const name = document.getElementById("membership-name-input").value.trim();
       const pin = document.getElementById("membership-pin-input").value.trim();
       const errorBox = document.getElementById("membership-error");
       errorBox.style.display = "none";
+      if (!supabaseClient) {
+        errorBox.textContent = "Layanan membership belum terhubung. Muat ulang halaman.";
+        errorBox.style.display = "block";
+        return;
+      }
       if (!/^[0-9]{4,6}$/.test(pin)) {
         errorBox.textContent = "PIN harus 4 sampai 6 angka.";
         errorBox.style.display = "block";
@@ -1487,7 +1550,7 @@
       }
       activeMembership = { name: data.name, points: data.points };
       activeMembership.pin = pin;
-      logMembershipToGoogleSheets(activeMembership.name, pin, activeMembership.points);
+      logMembershipToGoogleSheets(activeMembership.name, activeMembership.points);
       localStorage.setItem("corei_membership", JSON.stringify({ name: activeMembership.name, points: activeMembership.points }));
       sessionStorage.setItem("corei_membership_pin", pin);
       document.getElementById("customer-name").value = activeMembership.name;
@@ -1502,9 +1565,21 @@
     }
 
     async function redeemMembershipReward(reward) {
-      if (!activeMembership || !activeMembership.pin) return;
+      if (!activeMembership) return;
       const message = document.getElementById("membership-redeem-message");
       message.style.display = "none";
+      if (!supabaseClient) {
+        message.textContent = "Layanan membership belum terhubung. Muat ulang halaman.";
+        message.style.display = "block";
+        return;
+      }
+      if (!activeMembership.pin) {
+        updateMembershipUi();
+        message.textContent = "Sesi PIN berakhir. Masukkan PIN di atas terlebih dahulu untuk menukar poin.";
+        message.style.display = "block";
+        document.getElementById("membership-reenter-pin")?.focus();
+        return;
+      }
 
       const { data, error } = await supabaseClient.rpc("redeem_customer_member_points", {
         p_name: activeMembership.name,
@@ -1520,9 +1595,9 @@
 
       activeMembership.points = data.points;
       localStorage.setItem("corei_membership", JSON.stringify({ name: activeMembership.name, points: activeMembership.points }));
-      logMembershipToGoogleSheets(activeMembership.name, activeMembership.pin, activeMembership.points);
+      logMembershipToGoogleSheets(activeMembership.name, activeMembership.points);
       updateMembershipUi();
-      message.innerHTML = `<strong>Penukaran berhasil!</strong><br>${data.reward}<br>Kode tukar: <b>${data.code}</b><br>Pesanan: <b>#${data.queue_number || '-'}</b> · kategori <b>MEMBERSHIP REWARD</b><br>Pesanan sudah masuk ke kasir dengan harga Rp0.`;
+      message.innerHTML = `<strong>Penukaran berhasil!</strong><br>${escapeHtml(data.reward || "")}<br>Kode tukar: <b>${escapeHtml(data.code || "")}</b><br>Pesanan: <b>#${escapeHtml(data.queue_number || "-")}</b> · kategori <b>MEMBERSHIP REWARD</b><br>Pesanan sudah masuk ke kasir dengan harga Rp0.`;
       message.style.display = "block";
     }
 
@@ -1547,7 +1622,7 @@
       if (pointData && pointData.success && typeof pointData.points === "number") {
         activeMembership.points = pointData.points;
         membershipPointClaimedOrderIds.add(publicId);
-        logMembershipToGoogleSheets(activeMembership.name, activeMembership.pin, activeMembership.points);
+        logMembershipToGoogleSheets(activeMembership.name, activeMembership.points);
         localStorage.setItem("corei_membership", JSON.stringify({ name: activeMembership.name, points: activeMembership.points }));
         updateMembershipUi();
       }
@@ -1564,17 +1639,36 @@
           .order("variant_label");
         if (error || !Array.isArray(data) || data.length === 0) return;
 
+        const DEFAULT_MENU_IMAGE = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&auto=format&fit=crop&q=80";
+        const tagLabelMap = { promo: "Promo", favorit: "Favorit", baru: "Baru" };
         const grouped = new Map();
+        const usedProductIds = new Set();
+
         for (const row of data) {
-          if (!grouped.has(row.product_name)) grouped.set(row.product_name, {
-            id: row.id.replace(/-[^-]+$/, "") || row.product_name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-            category: row.category || "Lainnya",
-            name: row.product_name,
-            description: row.variant_label ? `${row.product_name} tersedia dalam beberapa pilihan varian` : row.product_name,
-            tag: row.tag === "promo" ? "Promo" : row.tag === "favorit" ? "Favorit" : row.tag === "baru" ? "Baru" : "",
-            image: row.image_url || "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&auto=format&fit=crop&q=80",
-            variants: []
-          });
+          const rowTag = tagLabelMap[row.tag] || "";
+          if (!grouped.has(row.product_name)) {
+            let baseId = row.product_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "menu";
+            let uniqueId = baseId;
+            let suffix = 2;
+            while (usedProductIds.has(uniqueId)) {
+              uniqueId = `${baseId}-${suffix++}`;
+            }
+            usedProductIds.add(uniqueId);
+            grouped.set(row.product_name, {
+              id: uniqueId,
+              category: row.category || "Lainnya",
+              name: row.product_name,
+              description: row.variant_label ? `${row.product_name} tersedia dalam beberapa pilihan varian` : row.product_name,
+              tag: rowTag,
+              image: row.image_url || DEFAULT_MENU_IMAGE,
+              variants: []
+            });
+          } else {
+            const existingProduct = grouped.get(row.product_name);
+            if (!existingProduct.tag && rowTag) existingProduct.tag = rowTag;
+            if (existingProduct.image === DEFAULT_MENU_IMAGE && row.image_url) existingProduct.image = row.image_url;
+            if ((!existingProduct.category || existingProduct.category === "Lainnya") && row.category) existingProduct.category = row.category;
+          }
           grouped.get(row.product_name).variants.push({
             id: row.id,
             label: row.variant_label,
@@ -1595,7 +1689,7 @@
             button.type = "button";
             button.className = "cat-pill";
             button.textContent = category;
-            button.setAttribute("onclick", `filterCategory('${category.replace(/'/g, "\\'")}', this)`);
+            button.addEventListener("click", () => filterCategory(category, button));
             categoryNav.appendChild(button);
           }
         }
@@ -1635,11 +1729,17 @@
         const card = document.createElement("article");
         card.className = "product-card";
 
-        const tagHtml = product.tag ? `<span class="tag-promo">${product.tag}</span>` : "";
+        const tagHtml = product.tag ? `<span class="tag-promo">${escapeHtml(product.tag)}</span>` : "";
+        const safeProductId = escapeHtml(product.id);
+        const safeProductName = escapeHtml(product.name);
+        const safeProductDesc = escapeHtml(product.description);
+        const safeProductImg = safeImageUrl(product.image);
 
         // Build variants HTML
         let variantsHtml = "";
         product.variants.forEach(variant => {
+          const safeVariantId = escapeHtml(variant.id);
+          const safeVariantLabel = escapeHtml(variant.label);
           const cartItem = cart[variant.id] || {
             qty: 0,
             note: "",
@@ -1657,8 +1757,8 @@
             tempSelect = `
               <div class="opt-field">
                 <label>Suhu</label>
-                <select class="opt-select" onchange="updateItemOption('${variant.id}', 'temp', this.value)">
-                  ${TEMP_OPTIONS.map(o => `<option value="${o}" ${cartItem.temp === o ? 'selected' : ''}>${o}</option>`).join("")}
+                <select class="opt-select" data-variant-id="${safeVariantId}" onchange="updateItemOption(this.dataset.variantId, 'temp', this.value)">
+                  ${TEMP_OPTIONS.map(o => `<option value="${escapeHtml(o)}" ${cartItem.temp === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join("")}
                 </select>
               </div>`;
           }
@@ -1670,8 +1770,8 @@
             iceSelect = `
               <div class="opt-field">
                 <label>Pilihan Es</label>
-                <select class="opt-select" onchange="updateItemOption('${variant.id}', 'ice', this.value)">
-                  ${ICE_OPTIONS.map(o => `<option value="${o}" ${cartItem.ice === o ? 'selected' : ''}>${o}</option>`).join("")}
+                <select class="opt-select" data-variant-id="${safeVariantId}" onchange="updateItemOption(this.dataset.variantId, 'ice', this.value)">
+                  ${ICE_OPTIONS.map(o => `<option value="${escapeHtml(o)}" ${cartItem.ice === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join("")}
                 </select>
               </div>`;
           }
@@ -1682,8 +1782,8 @@
             sweetSelect = `
               <div class="opt-field">
                 <label>Pilihan Manis</label>
-                <select class="opt-select" onchange="updateItemOption('${variant.id}', 'sweet', this.value)">
-                  ${SWEET_OPTIONS.map(o => `<option value="${o}" ${cartItem.sweet === o ? 'selected' : ''}>${o}</option>`).join("")}
+                <select class="opt-select" data-variant-id="${safeVariantId}" onchange="updateItemOption(this.dataset.variantId, 'sweet', this.value)">
+                  ${SWEET_OPTIONS.map(o => `<option value="${escapeHtml(o)}" ${cartItem.sweet === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join("")}
                 </select>
               </div>`;
           }
@@ -1698,8 +1798,8 @@
                   ${sweetSelect}
                 </div>
                 <div class="note-input-wrap">
-                  <input type="text" class="note-input" maxlength="80" placeholder="Tulis catatan (maks 80 karakter)..." value="${escapeHtml(cartItem.note)}" oninput="updateItemNote('${variant.id}', this.value)">
-                  <div class="note-counter"><span id="cnt-${variant.id}">${cartItem.note.length}</span>/80</div>
+                  <input type="text" class="note-input" maxlength="80" placeholder="Tulis catatan (maks 80 karakter)..." value="${escapeHtml(cartItem.note)}" data-variant-id="${safeVariantId}" oninput="updateItemNote(this.dataset.variantId, this.value)">
+                  <div class="note-counter"><span id="cnt-${safeVariantId}">${cartItem.note.length}</span>/80</div>
                 </div>
               </div>`;
           } else {
@@ -1707,8 +1807,8 @@
             optsHtml = `
               <div class="variant-options-box">
                 <div class="note-input-wrap">
-                  <input type="text" class="note-input" maxlength="80" placeholder="Tulis catatan..." value="${escapeHtml(cartItem.note)}" oninput="updateItemNote('${variant.id}', this.value)">
-                  <div class="note-counter"><span id="cnt-${variant.id}">${cartItem.note.length}</span>/80</div>
+                  <input type="text" class="note-input" maxlength="80" placeholder="Tulis catatan..." value="${escapeHtml(cartItem.note)}" data-variant-id="${safeVariantId}" oninput="updateItemNote(this.dataset.variantId, this.value)">
+                  <div class="note-counter"><span id="cnt-${safeVariantId}">${cartItem.note.length}</span>/80</div>
                 </div>
               </div>`;
           }
@@ -1716,20 +1816,20 @@
           const comparePriceHtml = variant.comparePrice > 0 ? `<s>${formatRupiah(variant.comparePrice)}</s>` : "";
 
           variantsHtml += `
-            <div class="variant-row ${hasQty ? 'has-qty' : ''}" id="vrow-${variant.id}">
+            <div class="variant-row ${hasQty ? 'has-qty' : ''}" id="vrow-${safeVariantId}">
               <div class="variant-main">
                 <div class="variant-label-group">
-                  <span class="variant-name">${variant.label}</span>
+                  <span class="variant-name">${safeVariantLabel}</span>
                   <span class="variant-price">${comparePriceHtml}${formatRupiah(variant.price)}</span>
                 </div>
                 <div>
-                  <button type="button" class="btn-add" onclick="setVariantQty('${product.id}', '${variant.id}', 1)" aria-label="Tambah ${product.name} ${variant.label}">
+                  <button type="button" class="btn-add" data-product-id="${safeProductId}" data-variant-id="${safeVariantId}" onclick="setVariantQty(this.dataset.productId, this.dataset.variantId, 1)" aria-label="Tambah ${safeProductName} ${safeVariantLabel}">
                     <span>+ Tambah</span>
                   </button>
                   <div class="stepper">
-                    <button type="button" class="step-btn" onclick="adjustVariantQty('${product.id}', '${variant.id}', -1)" aria-label="Kurangi">−</button>
-                    <output class="step-qty" id="qty-${variant.id}">${cartItem.qty}</output>
-                    <button type="button" class="step-btn" onclick="adjustVariantQty('${product.id}', '${variant.id}', 1)" aria-label="Tambah">+</button>
+                    <button type="button" class="step-btn" data-product-id="${safeProductId}" data-variant-id="${safeVariantId}" onclick="adjustVariantQty(this.dataset.productId, this.dataset.variantId, -1)" aria-label="Kurangi">−</button>
+                    <output class="step-qty" id="qty-${safeVariantId}">${cartItem.qty}</output>
+                    <button type="button" class="step-btn" data-product-id="${safeProductId}" data-variant-id="${safeVariantId}" onclick="adjustVariantQty(this.dataset.productId, this.dataset.variantId, 1)" aria-label="Tambah">+</button>
                   </div>
                 </div>
               </div>
@@ -1740,13 +1840,13 @@
 
         card.innerHTML = `
           <div class="product-top">
-            <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy" onerror="this.style.display='none'">
+            <img src="${escapeHtml(safeProductImg)}" alt="${safeProductName}" class="product-img" loading="lazy" onerror="this.style.display='none'">
             <div class="product-info">
               <div class="product-header-line">
-                <h3 class="product-name">${product.name}</h3>
+                <h3 class="product-name">${safeProductName}</h3>
                 ${tagHtml}
               </div>
-              <p class="product-desc">${product.description}</p>
+              <p class="product-desc">${safeProductDesc}</p>
             </div>
           </div>
           <div class="variants-wrapper">
@@ -1871,7 +1971,7 @@
 
         row.innerHTML = `
           <div>
-            <div class="cart-item-name">${item.qty}× ${item.product.name} ${optsText}</div>
+            <div class="cart-item-name">${Number(item.qty) || 0}× ${escapeHtml(item.product.name)} ${escapeHtml(optsText)}</div>
             ${noteHtml}
           </div>
           <div class="cart-item-price">${formatRupiah(item.qty * item.variant.price)}</div>
@@ -1947,9 +2047,12 @@
     }
 
     // Generate formatted WhatsApp message matching Section 2
-    function buildWhatsAppText(customerName, paymentMethod, items, total) {
+    function buildWhatsAppText(customerName, paymentMethod, items, total, tableLabel) {
       let lines = `Halo CoRei, saya mau pesan:\n`;
       lines += `Nama: ${customerName}\n`;
+      if (tableLabel) {
+        lines += `Meja: ${tableLabel}\n`;
+      }
       lines += `Pembayaran: ${paymentMethod}\n\n`;
 
       items.forEach((item, idx) => {
@@ -2068,18 +2171,14 @@
     // ==========================================
     // GOOGLE SHEETS / APPS SCRIPT LOGGING
     // ========================================== 
-    function logMembershipToGoogleSheets(name, pin, points) {
-      if (!SHEET_URL || !name || !pin) return;
+    function logMembershipToGoogleSheets(name, points) {
+      if (!SHEET_URL || !name) return;
       try {
         const payload = {
           action: "upsert_membership",
           sheet: "Membership",
-          spreadsheetId: "12BTjIwuv0e8ksWBALlGfJxwocbfocOhQs6ud4CDEg8E",
-          gid: "216489745",
           nama: name,
           name: name,
-          password: pin,
-          pin: pin,
           points: Number(points || 0),
           point: Number(points || 0),
           updatedAt: new Date().toISOString()
@@ -2154,7 +2253,7 @@
         ice: i.ice,
         sweet: i.sweet,
         note: i.note
-      })), order.total);
+      })), order.total, order.table);
 
       const waBtn = document.getElementById("btn-wa-link");
       waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
@@ -2293,6 +2392,8 @@
       document.getElementById("cash-preview-box").style.display = "none";
 
       document.getElementById("thanks-screen").classList.remove("open");
+      const waitWrap = document.getElementById("wait-estimate-wrap");
+      if (waitWrap) waitWrap.style.display = "none";
       document.getElementById("customer-status-notice").hidden = true;
       lastCompletedOrder = null;
       if (customerStatusChannel && supabaseClient) {
@@ -2384,16 +2485,16 @@
 
       let itemsText = o.items.map(i => `
         <div style="display:flex; justify-content:space-between;">
-          <span>${i.qty}x ${i.productName} (${i.variantLabel})</span>
-          <span>${formatRupiah(i.qty * i.price)}</span>
+          <span>${Number(i.qty) || 0}x ${escapeHtml(i.productName)} (${escapeHtml(i.variantLabel)})</span>
+          <span>${formatRupiah((Number(i.qty) || 0) * (Number(i.price) || 0))}</span>
         </div>
       `).join("");
 
       body.innerHTML = `
-        <p>No. Antrean: <strong>${o.queueNumber}</strong></p>
+        <p>No. Antrean: <strong>${escapeHtml(o.queueNumber)}</strong></p>
         <p>Pelanggan: ${escapeHtml(o.customerName)}</p>
-        <p>Waktu: ${o.createdAt}</p>
-        <p>Metode: ${o.paymentMethod} (${o.paymentStatus})</p>
+        <p>Waktu: ${escapeHtml(o.createdAt || "")}</p>
+        <p>Metode: ${escapeHtml(o.paymentMethod)} (${escapeHtml(o.paymentStatus)})</p>
         <hr style="border:0; border-top:1px dashed #000;">
         ${itemsText}
         <hr style="border:0; border-top:1px dashed #000;">
@@ -2418,6 +2519,15 @@
     }
 
     function openQrModal() {
+      const qrImg = document.getElementById("qr-img-tag");
+      if (qrImg) {
+        const isLocalOrNative = window.location.hostname === "localhost" || window.location.protocol === "file:" || window.Capacitor?.isNativePlatform?.();
+        const baseUrl = isLocalOrNative ? "https://reiw09.github.io/CoRei/" : (window.location.origin + window.location.pathname);
+        const qrTarget = new URL(baseUrl);
+        const mejaParam = new URLSearchParams(window.location.search).get("meja");
+        if (mejaParam) qrTarget.searchParams.set("meja", mejaParam);
+        qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=" + encodeURIComponent(qrTarget.toString());
+      }
       document.getElementById("qr-modal").classList.add("open");
     }
     function closeQrModal(e) {
@@ -2425,8 +2535,17 @@
       document.getElementById("qr-modal").classList.remove("open");
     }
 
+    function safeImageUrl(url) {
+      const value = String(url || "").trim();
+      if (!value) return "";
+      if (/^https?:\/\//i.test(value) || !/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+        return value;
+      }
+      return "";
+    }
+
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, function(c) {
+      return String(str ?? "").replace(/[&<>"']/g, function(c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     }
@@ -2443,7 +2562,11 @@
     document.addEventListener("DOMContentLoaded", () => {
       const themeBtn = document.getElementById("index-theme-btn");
       if (!themeBtn) return;
-      const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+      const isDark = () => {
+        const attr = document.documentElement.getAttribute("data-theme");
+        if (attr) return attr === "dark";
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      };
       const update = () => {
         themeBtn.textContent = isDark() ? "☀️" : "🌙";
         themeBtn.title = isDark() ? "Mode terang" : "Mode gelap";
@@ -2474,32 +2597,8 @@
     }
 
     // ==========================================
-    // PESAN LAGI / ORDER AGAIN
-    // ==========================================
-    function orderAgain() {
-      // Tutup thanks screen
-      document.getElementById("thanks-screen").classList.remove("open");
-      // Bersihkan cart
-      cart = {};
-      updateCartUI();
-      // Scroll ke atas
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      // Reset URL query (hapus ?pesanan=...)
-      const url = new URL(window.location.href);
-      url.searchParams.delete("pesanan");
-      window.history.replaceState({}, "", url);
-      // Unsubscribe status channel
-      if (customerStatusChannel && supabaseClient) {
-        supabaseClient.removeChannel(customerStatusChannel);
-        customerStatusChannel = null;
-      }
-      lastCompletedOrder = null;
-    }
-
-    // ==========================================
     // ANIMASI BADGE CART
     // ==========================================
-    const _origUpdateCartUI = typeof updateCartUI !== "undefined" ? updateCartUI : null;
     function patchCartBadge() {
       const countLabel = document.getElementById("cart-item-count");
       if (countLabel) {
@@ -2507,6 +2606,12 @@
         void countLabel.offsetWidth; // trigger reflow
         countLabel.classList.add("badge-pop");
       }
+    }
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http") && !window.Capacitor?.isNativePlatform?.()) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
     // Check URL query parameters (e.g. ?meja=7 or ?qr)
     const urlParams = new URLSearchParams(window.location.search);

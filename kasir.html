@@ -115,6 +115,7 @@
         <button class="filter-chip" data-filter="diproses">Diproses</button>
         <button class="filter-chip" data-filter="siap">Siap</button>
         <button class="filter-chip" data-filter="selesai">Selesai</button>
+        <button class="filter-chip" data-filter="batal">Batal</button>
         <button class="filter-chip" data-filter="semua">Semua</button>
         <input id="search-orders" class="search-input" type="search" placeholder="Cari #antrean atau nama...">
       </div>
@@ -240,7 +241,12 @@
       }
     }
 
+    let filterUiInitialized = false;
+
     function initFilterAndSoundUI() {
+      if (filterUiInitialized) return;
+      filterUiInitialized = true;
+
       const soundBtn = document.getElementById("sound-toggle-btn");
       if (soundBtn) {
         soundBtn.addEventListener("click", () => {
@@ -251,9 +257,10 @@
         });
       }
 
-      document.querySelectorAll(".filter-chip").forEach(btn => {
+      const orderFilterChips = document.querySelectorAll(".filter-bar .filter-chip[data-filter]");
+      orderFilterChips.forEach(btn => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+          orderFilterChips.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           currentFilter = btn.dataset.filter;
           applyFiltersAndRender();
@@ -313,10 +320,10 @@
         itemsHtml += `
           <div style="margin: 8px 0; padding-bottom: 6px; border-bottom: 1px dotted #888;">
             <div style="font-size: 13px; font-weight: bold;">
-              ${item.qty}x ${item.productName} (${item.variantLabel})${promoBadge}
+              ${Number(item.qty) || 0}x ${escapeHtml(item.productName)} (${escapeHtml(item.variantLabel)})${promoBadge}
             </div>
-            ${options ? '<div style="font-size: 11px; margin-top: 2px;">' + options + '</div>' : ''}
-            ${item.note ? '<div style="font-size: 11px; font-style: italic; margin-top: 2px;">Catatan: ' + item.note + '</div>' : ''}
+            ${options ? '<div style="font-size: 11px; margin-top: 2px;">' + escapeHtml(options) + '</div>' : ''}
+            ${item.note ? '<div style="font-size: 11px; font-style: italic; margin-top: 2px;">Catatan: ' + escapeHtml(item.note) + '</div>' : ''}
           </div>
         `;
       });
@@ -326,11 +333,11 @@
         <div class="r-center" style="font-size:11px; font-weight:bold; margin-bottom:6px;">TIKET PESANAN DAPUR / BARISTA</div>
         <div class="r-line"></div>
         <div class="r-flex" style="font-size:14px; font-weight:bold;">
-          <span>NO. PESANAN: ${queue}</span>
-          <span>${dateStr}</span>
+          <span>NO. PESANAN: ${escapeHtml(queue)}</span>
+          <span>${escapeHtml(dateStr)}</span>
         </div>
         <div style="font-size:12px; margin-top:4px;">
-          Nama Cust: <strong>${order.customer_name}</strong> ${order.table_label === "MEMBERSHIP REWARD" ? '<span style="color:#7c3aed;font-weight:800">MEMBERSHIP REWARD</span>' : (order.table_label ? '(Meja: ' + order.table_label + ')' : '')}
+          Nama Cust: <strong>${escapeHtml(order.customer_name)}</strong> ${order.table_label === "MEMBERSHIP REWARD" ? '<span style="color:#7c3aed;font-weight:800">MEMBERSHIP REWARD</span>' : (order.table_label ? '(Meja: ' + escapeHtml(order.table_label) + ')' : '')}
         </div>
         <div class="r-line"></div>
         ${itemsHtml}
@@ -352,11 +359,11 @@
         const options = [item.temp, item.ice && item.temp !== "Hot" ? item.ice : "", item.sweet].filter(Boolean).join(", ");
         itemsHtml += `
           <div class="r-flex r-bold">
-            <span>${item.qty}x ${item.productName} (${item.variantLabel})</span>
-            <span>${formatRupiah(item.price * item.qty)}</span>
+            <span>${Number(item.qty) || 0}x ${escapeHtml(item.productName)} (${escapeHtml(item.variantLabel)})</span>
+            <span>${formatRupiah((Number(item.price) || 0) * (Number(item.qty) || 0))}</span>
           </div>
-          ${options ? '<div style="font-size:10px;color:#333;margin-left:8px;">' + options + '</div>' : ''}
-          ${item.note ? '<div style="font-size:10px;font-style:italic;margin-left:8px;">* ' + item.note + '</div>' : ''}
+          ${options ? '<div style="font-size:10px;color:#333;margin-left:8px;">' + escapeHtml(options) + '</div>' : ''}
+          ${item.note ? '<div style="font-size:10px;font-style:italic;margin-left:8px;">* ' + escapeHtml(item.note) + '</div>' : ''}
         `;
       });
 
@@ -364,9 +371,9 @@
         <div class="r-center r-bold" style="font-size:15px;letter-spacing:1px;">COREI CAFE</div>
         <div class="r-center" style="font-size:10px;margin-bottom:4px;">Pesanan Kasir & Dapur</div>
         <div class="r-line"></div>
-        <div class="r-flex"><span>Antrean: <strong style="font-size:14px;">${queue}</strong></span><span>${dateStr}</span></div>
-        <div class="r-flex"><span>Nama: <strong>${order.customer_name}</strong></span><span>${order.table_label ? 'Meja: ' + order.table_label : ''}</span></div>
-        <div class="r-flex"><span>Bayar: ${order.payment_method}</span><span><strong>${order.payment_status === 'lunas' ? 'LUNAS' : 'BELUM LUNAS'}</strong></span></div>
+        <div class="r-flex"><span>Antrean: <strong style="font-size:14px;">${escapeHtml(queue)}</strong></span><span>${escapeHtml(dateStr)}</span></div>
+        <div class="r-flex"><span>Nama: <strong>${escapeHtml(order.customer_name)}</strong></span><span>${order.table_label ? 'Meja: ' + escapeHtml(order.table_label) : ''}</span></div>
+        <div class="r-flex"><span>Bayar: ${escapeHtml(order.payment_method)}</span><span><strong>${order.payment_status === 'lunas' ? 'LUNAS' : 'BELUM LUNAS'}</strong></span></div>
         <div class="r-line"></div>
         ${itemsHtml}
         <div class="r-line"></div>
@@ -384,6 +391,16 @@
     function showError(message) {
       loginError.textContent = message;
       loginError.classList.remove("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
     }
 
     function formatRupiah(amount) {
@@ -419,10 +436,19 @@
         name.className = "order-name";
         const customerName = document.createElement("span");
         customerName.textContent = order.customer_name;
+        const badges = document.createElement("div");
+        badges.style.cssText = "display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end";
+        if (order.status === "batal") {
+          const cancelBadge = document.createElement("span");
+          cancelBadge.className = "pill batal";
+          cancelBadge.textContent = "Dibatalkan";
+          badges.append(cancelBadge);
+        }
         const payment = document.createElement("span");
         payment.className = "pill" + (order.payment_status === "lunas" ? " paid" : "");
         payment.textContent = (order.payment_status === "lunas" ? "Lunas" : "Belum lunas") + " · " + order.payment_method;
-        name.append(customerName, payment);
+        badges.append(payment);
+        name.append(customerName, badges);
 
         const table = document.createElement("div");
         table.className = "small";
@@ -470,6 +496,10 @@
         const nextStatus = { baru: ["diproses", "Mulai proses"], diproses: ["siap", "Siap diambil"], siap: ["selesai", "Selesai"] }[order.status];
         if (nextStatus) actions.append(makeAction(nextStatus[1], "", () => updateStatus(order.public_id, nextStatus[0], order)));
 
+        if (order.status === "baru" || order.status === "diproses" || order.status === "siap") {
+          actions.append(makeAction("✕ Batalkan", "secondary", () => cancelOrder(order.public_id, order.queue_number)));
+        }
+
         // Tombol Hapus Pesanan Khusus (Memerlukan Kode PIN Pemilik)
         const deleteBtn = makeAction("🗑️ Hapus", "danger", () => deleteOrderWithPasscode(order.public_id, order.queue_number));
         actions.append(deleteBtn);
@@ -488,6 +518,7 @@
     }
 
     async function loadOrders() {
+      if (!currentCafeId) return;
       const { data, error } = await client.from("orders")
         .select("public_id, queue_number, customer_name, table_label, payment_method, payment_status, status, items, total, created_at")
         .eq("cafe_id", currentCafeId)
@@ -533,6 +564,21 @@
       }
 
       alert("Pesanan #" + String(queueNum).padStart(3, "0") + " berhasil dihapus.");
+      await loadOrders();
+    }
+
+    async function cancelOrder(publicId, queueNum) {
+      const label = "#" + String(queueNum).padStart(3, "0");
+      if (!confirm("Yakin ingin membatalkan pesanan " + label + "?")) return;
+
+      const { error } = await client.rpc("update_customer_order_status", {
+        p_public_id: publicId,
+        p_status: "batal"
+      });
+      if (error) {
+        alert("Gagal membatalkan pesanan: " + error.message);
+        return;
+      }
       await loadOrders();
     }
 
@@ -586,10 +632,20 @@
         return;
       }
 
+      if (kitchenChannel) {
+        await client.removeChannel(kitchenChannel);
+        kitchenChannel = null;
+      }
+      if (reconnectTimer) {
+        clearInterval(reconnectTimer);
+        reconnectTimer = null;
+      }
+
       currentCafeId = cafe.id;
       loginPanel.classList.add("hidden");
       ordersPanel.classList.remove("hidden");
       initFilterAndSoundUI();
+      initPushNotification();
       await loadOrders();
       kitchenChannel = client.channel("kitchen-orders-" + cafe.id)
         .on("postgres_changes", {
@@ -598,9 +654,7 @@
           table: "orders",
           filter: "cafe_id=eq." + cafe.id
         }, loadOrders)
-        .subscribe(status => {
-          connectionState.textContent = status === "SUBSCRIBED" ? "Tersambung · pembaruan langsung aktif" : "Menghubungkan ulang...";
-        });
+        .subscribe(onRealtimeStatus);
     }
 
     document.getElementById("login-form").addEventListener("submit", async event => {
@@ -629,7 +683,20 @@
     document.getElementById("logout-button").addEventListener("click", async () => {
       if (kitchenChannel) await client.removeChannel(kitchenChannel);
       kitchenChannel = null;
+      if (reconnectTimer) {
+        clearInterval(reconnectTimer);
+        reconnectTimer = null;
+      }
+      const notice = document.getElementById("reconnect-notice");
+      if (notice) notice.style.display = "none";
+      closeReportModal();
       currentCafeId = null;
+      allOrders = [];
+      allReportOrders = [];
+      knownOrderIds = new Set();
+      initialLoadDone = false;
+      reportRequestId++;
+      document.title = originalTitle;
       await client.auth.signOut();
       ordersPanel.classList.add("hidden");
       loginPanel.classList.remove("hidden");
@@ -643,13 +710,17 @@
     // ==========================================
     (function() {
       const saved = localStorage.getItem("corei_kasir_theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
     })();
 
     document.addEventListener("DOMContentLoaded", () => {
       const themeBtn = document.getElementById("theme-btn");
       if (themeBtn) {
-        const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+        const isDark = () => {
+          const attr = document.documentElement.getAttribute("data-theme");
+          if (attr) return attr === "dark";
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        };
         const updateThemeBtn = () => { themeBtn.textContent = isDark() ? "☀️" : "🌙"; };
         updateThemeBtn();
         themeBtn.addEventListener("click", () => {
@@ -716,9 +787,11 @@
     // ==========================================
     // PUSH NOTIFICATION (Web Push API)
     // ==========================================
+    let pushInitDone = false;
     async function initPushNotification() {
       const btn = document.getElementById("push-notif-btn");
-      if (!btn) return;
+      if (!btn || pushInitDone) return;
+      pushInitDone = true;
       if (!("Notification" in window) || !("serviceWorker" in navigator)) {
         btn.style.display = "none";
         return;
@@ -914,7 +987,7 @@
           wrap.className = "prog-bar-wrap";
           wrap.innerHTML = `
             <div class="prog-bar-label">
-              <span style="font-weight:600;font-size:13px;">${name}</span>
+              <span style="font-weight:600;font-size:13px;">${escapeHtml(name)}</span>
               <span style="color:var(--muted);">${d.qty}x · ${formatRupiah(d.revenue)}</span>
             </div>
             <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:${pct}%"></div></div>
@@ -956,6 +1029,10 @@
     function exportOrdersToCSV() {
       const reportOrders = getFilteredOrdersForReport();
       if (!reportOrders.length) { alert("Tidak ada data pesanan pada periode ini untuk diekspor."); return; }
+      const sanitizeCsvCell = value => {
+        const text = String(value ?? "");
+        return /^[\s]*[=+\-@\t\r]/.test(text) ? "'" + text : text;
+      };
       const escapeCsvField = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
       const csvRows = [
         "sep=;",
@@ -974,14 +1051,14 @@
           return i.qty + "x " + i.productName + "(" + i.variantLabel + (opts ? "-" + opts : "") + ")";
         }).join(" | ");
         csvRows.push([
-          queue,
-          time,
-          o.customer_name || "",
-          o.table_label || "",
-          method,
-          payStatus,
-          status,
-          itemsSummary,
+          sanitizeCsvCell(queue),
+          sanitizeCsvCell(time),
+          sanitizeCsvCell(o.customer_name || ""),
+          sanitizeCsvCell(o.table_label || ""),
+          sanitizeCsvCell(method),
+          sanitizeCsvCell(payStatus),
+          sanitizeCsvCell(status),
+          sanitizeCsvCell(itemsSummary),
           Number(o.total) || 0
         ].map(escapeCsvField).join(";"));
       });
@@ -1025,30 +1102,19 @@
       });
     };
 
-    // PATCH loadOrders — tambah sendBrowserNotification
+    // PATCH loadOrders — tambah sendBrowserNotification hanya untuk order baru setelah initial load
     const _origLoadOrders = loadOrders;
     loadOrders = async function() {
+      const wasInitialLoadDone = initialLoadDone;
       const prevKnown = new Set(knownOrderIds);
       await _origLoadOrders();
-      // Deteksi order baru setelah initial load
-      if (initialLoadDone) {
+      if (wasInitialLoadDone) {
         allOrders.forEach(o => {
           if (!prevKnown.has(o.public_id) && o.status === "baru") {
             sendBrowserNotification(o);
           }
         });
       }
-    };
-
-    // PATCH openKitchen — pakai onRealtimeStatus
-    const _origOpenKitchen = openKitchen;
-    openKitchen = async function(userId) {
-      await _origOpenKitchen(userId);
-      // Patch channel subscribe callback
-      if (kitchenChannel) {
-        kitchenChannel.subscribe(onRealtimeStatus);
-      }
-      initPushNotification();
     };
 
     // Auto-restore session jika staf sudah pernah login
@@ -1061,6 +1127,12 @@
     }
 
     if (!client) showError("Supabase belum dikonfigurasi. Isi supabase-config.js lalu muat ulang.");
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http") && !window.Capacitor?.isNativePlatform?.()) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
   </script>
 </body>

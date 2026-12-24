@@ -7,14 +7,13 @@ const isCashierApp = process.argv.includes("--cashier");
 const webRoot = join(projectRoot, isCashierApp ? "www-kasir" : "www");
 const commonAssets = [
   "supabase-config.js",
-  "pesanan.html",
   "sw.js",
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png"
 ];
 const cashierAssets = ["menu-admin.html"];
-const customerAssets = ["manifest.json", "qris.jpg", "legacy/qris-legacy.jpg"];
+const customerAssets = ["pesanan.html", "manifest.json", "qris.jpg", "legacy/qris-legacy.jpg"];
 
 await rm(webRoot, { recursive: true, force: true });
 await mkdir(webRoot, { recursive: true });
@@ -36,7 +35,13 @@ if (isCashierApp) {
 await writeFile(join(webRoot, "index.html"), appPage);
 
 for (const asset of [...commonAssets, ...(isCashierApp ? cashierAssets : customerAssets)]) {
-  await cp(join(projectRoot, asset), join(webRoot, asset));
+  if (isCashierApp && asset === "menu-admin.html") {
+    let menuAdminPage = await readFile(join(projectRoot, asset), "utf8");
+    menuAdminPage = menuAdminPage.replace('href="kasir.html"', 'href="./"');
+    await writeFile(join(webRoot, asset), menuAdminPage);
+  } else {
+    await cp(join(projectRoot, asset), join(webRoot, asset));
+  }
 }
 
 console.log(`Prepared ${isCashierApp ? "cashier" : "customer"}-only Android web assets in ${webRoot}.`);

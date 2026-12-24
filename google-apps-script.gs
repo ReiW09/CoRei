@@ -20,7 +20,7 @@ function doPost(e) {
     if (!raw) return jsonResponse({ status: "empty" });
 
     var data = typeof raw === "string" ? JSON.parse(raw) : raw;
-    var ss = getTargetSpreadsheet(data);
+    var ss = getTargetSpreadsheet();
 
     if (data.action === "upsert_membership" || data.sheet === MEMBERSHIP_SHEET) {
       return logMembership(ss, data);
@@ -34,32 +34,31 @@ function doPost(e) {
   }
 }
 
-function getTargetSpreadsheet(data) {
-  var spreadsheetId = cleanValue(data.spreadsheetId || SPREADSHEET_ID);
-  return SpreadsheetApp.openById(spreadsheetId);
+function getTargetSpreadsheet() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
 function logMembership(ss, data) {
   var sheet = ss.getSheetByName(MEMBERSHIP_SHEET) || ss.insertSheet(MEMBERSHIP_SHEET);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Nama", "Password", "Poin", "Diperbarui"]);
+    sheet.appendRow(["Nama", "Auth", "Poin", "Diperbarui"]);
     sheet.getRange(1, 1, 1, 4).setFontWeight("bold").setBackground("#EEF3F0");
   }
 
   var name = cleanCell(data.nama || data.name || "-");
-  var pin = cleanCell(data.password || data.pin || "-");
-  var points = Math.max(0, Number(data.points || data.point || 0));
+  var authStatus = "Tersimpan aman (Supabase)";
+  var points = Math.max(0, Number(data.points || data.point || 0) || 0);
   var updatedAt = cleanCell(data.updatedAt || new Date().toISOString());
   var values = sheet.getDataRange().getValues();
 
   for (var i = 1; i < values.length; i++) {
     if (String(values[i][0]).trim().toLowerCase() === String(name).trim().toLowerCase()) {
-      sheet.getRange(i + 1, 1, 1, 4).setValues([[name, pin, points, updatedAt]]);
+      sheet.getRange(i + 1, 1, 1, 4).setValues([[name, authStatus, points, updatedAt]]);
       return jsonResponse({ status: "success", action: "membership_updated", name: name });
     }
   }
 
-  sheet.appendRow([name, pin, points, updatedAt]);
+  sheet.appendRow([name, authStatus, points, updatedAt]);
   return jsonResponse({ status: "success", action: "membership_created", name: name });
 }
 
@@ -79,18 +78,20 @@ function logOrder(ss, data) {
   var paymentMethod = cleanCell(data.bayar || "-");
   var tableLabel = cleanCell(data.meja || "-");
   var queueNum = cleanCell(data.antrean || "-");
-  var totalOrder = Number(data.total || 0);
-  var items = data.items || [];
+  var totalOrder = Math.max(0, Number(data.total || 0) || 0);
+  var items = Array.isArray(data.items) ? data.items : [];
 
   if (!totalOrder) {
     totalOrder = items.reduce(function(acc, item) {
-      return acc + (Number(item.qty || 1) * Number(item.price || 0));
+      var q = Math.max(0, Number(item.qty || 1) || 0);
+      var p = Math.max(0, Number(item.price || 0) || 0);
+      return acc + (q * p);
     }, 0);
   }
 
   items.forEach(function(item) {
-    var qty = Number(item.qty || 1);
-    var price = Number(item.price || 0);
+    var qty = Math.max(0, Number(item.qty || 1) || 0);
+    var price = Math.max(0, Number(item.price || 0) || 0);
     sheet.appendRow([
       now, queueNum, customerName, tableLabel, paymentMethod,
       cleanCell(item.menu || item.productName || "-"), cleanCell(item.size || item.variantLabel || "-"),
@@ -106,12 +107,8 @@ function logOrder(ss, data) {
 function cleanCell(value) {
   if (value === null || value === undefined) return "-";
   var text = String(value).trim();
-  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  if (/^[\s]*[=+\-@\t\r]/.test(text)) text = "'" + text;
   return text;
-}
-
-function cleanValue(value) {
-  return String(value == null ? "" : value).trim();
 }
 
 function jsonResponse(value) {

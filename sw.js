@@ -1,18 +1,22 @@
-const CACHE = "corei-v4";
+const CACHE = "corei-v5";
 const OFFLINE_URL = "./";
+const SHELL_ASSETS = [
+  "./",
+  "./index.html",
+  "./pesanan.html",
+  "./supabase-config.js",
+  "./manifest.json",
+  "./qris.jpg",
+  "./icon-192.png",
+  "./sw.js"
+];
 
 // ── Install: cache shell aset utama ──────────────────────────────────────────
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(
     caches.open(CACHE).then(cache =>
-      cache.addAll([
-        "./",
-        "./index.html",
-        "./manifest.json",
-        "./icon-192.png",
-        "./sw.js"
-      ]).catch(() => {}) // graceful if some assets missing
+      Promise.allSettled(SHELL_ASSETS.map(asset => cache.add(asset).catch(() => {})))
     )
   );
 });
@@ -34,11 +38,13 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     fetch(r)
       .then(res => {
-        const c = res.clone();
-        caches.open(CACHE).then(cache => cache.put(r, c));
+        if (res && res.ok && res.type === "basic") {
+          const c = res.clone();
+          caches.open(CACHE).then(cache => cache.put(r, c));
+        }
         return res;
       })
-      .catch(() => caches.match(r).then(m => m || caches.match(OFFLINE_URL)))
+      .catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match(OFFLINE_URL) : undefined)))
   );
 });
 

@@ -11,7 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#F8FAF9;--surface:#FFF;--surface-subtle:#F1F5F3;--ink:#14211D;--muted:#5C6E67;--line:#E2E8E5;--accent:#1B5E52;--accent-subtle:#E8F3F0;--accent-ink:#FFF;--promo:#E18700;--promo-bg:#FEF3E2;--promo-ink:#7A4400;--success:#16A34A;--success-bg:#DCFCE7;--danger:#D9383A;--danger-bg:#FDE8E8;color-scheme:light}
-    @media(prefers-color-scheme:dark){:root{--bg:#0D1614;--surface:#15221F;--surface-subtle:#1C2D29;--ink:#EEF4F1;--muted:#8FA49C;--line:#263832;--accent:#5CC8AF;--accent-subtle:#132D26;--accent-ink:#0A1412;--promo:#FBBF24;--promo-bg:#352605;--promo-ink:#FDE68A;--success:#34D399;--success-bg:#0E3426;--danger:#F87171;--danger-bg:#391515;color-scheme:dark}}
+    :root[data-theme="dark"]{--bg:#0D1614;--surface:#15221F;--surface-subtle:#1C2D29;--ink:#EEF4F1;--muted:#8FA49C;--line:#263832;--accent:#5CC8AF;--accent-subtle:#132D26;--accent-ink:#0A1412;--promo:#FBBF24;--promo-bg:#352605;--promo-ink:#FDE68A;--success:#34D399;--success-bg:#0E3426;--danger:#F87171;--danger-bg:#391515;color-scheme:dark}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1614;--surface:#15221F;--surface-subtle:#1C2D29;--ink:#EEF4F1;--muted:#8FA49C;--line:#263832;--accent:#5CC8AF;--accent-subtle:#132D26;--accent-ink:#0A1412;--promo:#FBBF24;--promo-bg:#352605;--promo-ink:#FDE68A;--success:#34D399;--success-bg:#0E3426;--danger:#F87171;--danger-bg:#391515;color-scheme:dark}}
+    .theme-btn{padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:600;cursor:pointer;color:var(--ink)}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
     button,input,select{font:inherit}
@@ -40,6 +42,7 @@
     .admin-heading h2{margin:0}
     .heading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .btn-logout{padding:8px 16px;border-radius:10px;background:var(--surface-subtle);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:13px}
+    .btn-secondary{padding:8px 12px;border-radius:8px;background:var(--surface-subtle);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:12px}
     .btn-refresh,.btn-add{padding:8px 16px;border-radius:10px;background:var(--accent-subtle);color:var(--accent);border:1px solid var(--accent);font-weight:600;font-size:13px}
     .register-panel{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:10px;margin-bottom:16px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
     .register-panel .field-name{grid-column:auto}
@@ -109,7 +112,10 @@
   <main>
     <header class="topbar">
       <div class="brand"><h1>⚙️ Kelola Menu</h1><p>CoRei · Manajemen varian menu</p></div>
-      <a href="kasir.html">← Kembali ke Kasir</a>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button id="theme-btn" class="theme-btn" type="button" title="Ganti tema">🌙</button>
+        <a id="back-to-cashier-link" href="kasir.html">← Kembali ke Kasir</a>
+      </div>
     </header>
 
     <!-- Login Panel -->
@@ -186,14 +192,45 @@
     </section>
   </main>
 
+  <script src="supabase-config.js"></script>
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    const SUPABASE_URL = "https://jxobibhyboralwephbij.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI";
-    const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true }
-    });
+    const SUPABASE_URL = window.COREI_SUPABASE_URL;
+    const SUPABASE_ANON_KEY = window.COREI_SUPABASE_ANON_KEY;
+    const client = SUPABASE_URL && SUPABASE_ANON_KEY
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true }
+        })
+      : null;
+
+    const backLink = document.getElementById("back-to-cashier-link");
+    if (backLink && window.Capacitor?.isNativePlatform?.()) {
+      backLink.setAttribute("href", "./");
+    }
+
+    const savedTheme = localStorage.getItem("corei_kasir_theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+    const themeBtn = document.getElementById("theme-btn");
+    if (themeBtn) {
+      const isDark = () => {
+        const attr = document.documentElement.getAttribute("data-theme");
+        if (attr) return attr === "dark";
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      };
+      const updateThemeBtn = () => {
+        themeBtn.textContent = isDark() ? "☀️" : "🌙";
+      };
+      updateThemeBtn();
+      themeBtn.addEventListener("click", () => {
+        const newTheme = isDark() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("corei_kasir_theme", newTheme);
+        updateThemeBtn();
+      });
+    }
 
     const loginPanel   = document.getElementById("login-panel");
     const adminPanel   = document.getElementById("admin-panel");
@@ -219,36 +256,83 @@
     const bundleMessage = document.getElementById("bundle-message");
 
     let allMenuItems = [];
+    let activeAdminUserId = null;
 
     // ── Auth ───────────────────────────────────────────────────
-    client.auth.onAuthStateChange(async (_event, session) => {
-      if (session) {
-        loginPanel.classList.add("hidden");
-        adminPanel.classList.remove("hidden");
-        await loadMenu();
-      } else {
-        loginPanel.classList.remove("hidden");
-        adminPanel.classList.add("hidden");
-      }
-    });
+    async function verifyStaffMembership(userId) {
+      const { data: cafe, error: cafeError } = await client.from("cafes")
+        .select("id")
+        .eq("slug", "corei")
+        .single();
+      if (cafeError || !cafe) return { ok: false, message: "Kafe CoRei belum ditemukan. Pastikan migrasi Supabase sudah dijalankan." };
+
+      const { data: membership, error: membershipError } = await client.from("cafe_memberships")
+        .select("user_id")
+        .eq("cafe_id", cafe.id)
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (membershipError || !membership) return { ok: false, message: "Akun ini belum diberi akses staf CoRei." };
+
+      return { ok: true };
+    }
+
+    if (!client) {
+      loginError.textContent = "Supabase belum dikonfigurasi. Isi supabase-config.js lalu muat ulang.";
+      loginError.classList.remove("hidden");
+    } else {
+      client.auth.onAuthStateChange(async (_event, session) => {
+        if (session?.user) {
+          if (activeAdminUserId === session.user.id) return;
+          const access = await verifyStaffMembership(session.user.id);
+          if (!access.ok) {
+            activeAdminUserId = null;
+            loginError.textContent = access.message;
+            loginError.classList.remove("hidden");
+            await client.auth.signOut();
+            loginPanel.classList.remove("hidden");
+            adminPanel.classList.add("hidden");
+            return;
+          }
+          activeAdminUserId = session.user.id;
+          loginError.classList.add("hidden");
+          loginPanel.classList.add("hidden");
+          adminPanel.classList.remove("hidden");
+          await loadMenu();
+        } else {
+          activeAdminUserId = null;
+          allMenuItems = [];
+          loginPanel.classList.remove("hidden");
+          adminPanel.classList.add("hidden");
+        }
+      });
+    }
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!client) {
+        loginError.textContent = "Supabase belum dikonfigurasi. Isi supabase-config.js lalu muat ulang.";
+        loginError.classList.remove("hidden");
+        return;
+      }
       loginButton.disabled = true;
       loginButton.textContent = "Masuk...";
       loginError.classList.add("hidden");
-      const email    = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const { error } = await client.auth.signInWithPassword({ email, password });
-      if (error) {
-        loginError.textContent = "Login gagal: " + error.message;
-        loginError.classList.remove("hidden");
+      try {
+        const email    = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) {
+          loginError.textContent = "Login gagal: " + error.message;
+          loginError.classList.remove("hidden");
+        }
+      } finally {
         loginButton.disabled = false;
         loginButton.textContent = "Masuk";
       }
     });
 
     logoutBtn.addEventListener("click", async () => {
+      if (!client) return;
       await client.auth.signOut();
     });
 
@@ -259,7 +343,10 @@
 
       const { data, error } = await client.rpc("get_all_menu_variants");
       if (error) {
-        menuGrid.innerHTML = `<div class="empty-state">⚠️ Gagal memuat menu: ${error.message}</div>`;
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "⚠️ Gagal memuat menu: " + error.message;
+        menuGrid.replaceChildren(empty);
         menuCount.textContent = "Gagal memuat";
         return;
       }
@@ -464,7 +551,20 @@
       varLabel.className = "variant-label";
       varLabel.textContent = item.variant_label || "—";
 
-      titleDiv.append(prodName, varLabel);
+      const tagBadge = document.createElement("span");
+      const updateTagBadge = (tagVal) => {
+        if (!tagVal) {
+          tagBadge.className = "tag-badge hidden";
+          tagBadge.textContent = "";
+          return;
+        }
+        const labels = { promo: "🔥 Promo", favorit: "⭐ Favorit", baru: "🆕 Baru" };
+        tagBadge.className = "tag-badge tag-" + tagVal;
+        tagBadge.textContent = labels[tagVal] || tagVal;
+      };
+      updateTagBadge(item.tag);
+
+      titleDiv.append(prodName, varLabel, tagBadge);
 
       // Toggle aktif
       const toggleWrap = document.createElement("div");
@@ -559,6 +659,13 @@
       imageInput.accept = "image/jpeg,image/png,image/webp";
       imageInput.className = "field-input";
       let pendingImageRemove = false;
+      let previewObjectUrl = "";
+      const clearPreviewObjectUrl = () => {
+        if (previewObjectUrl) {
+          URL.revokeObjectURL(previewObjectUrl);
+          previewObjectUrl = "";
+        }
+      };
       const removeImageBtn = document.createElement("button");
       removeImageBtn.type = "button";
       removeImageBtn.className = "btn-secondary";
@@ -567,6 +674,7 @@
       removeImageBtn.addEventListener("click", () => {
         pendingImageRemove = true;
         imageInput.value = "";
+        clearPreviewObjectUrl();
         imagePreview.removeAttribute("src");
         imagePreview.style.display = "none";
         markDirty(card, saveMsg);
@@ -586,7 +694,9 @@
           return;
         }
         pendingImageRemove = false;
-        imagePreview.src = URL.createObjectURL(file);
+        clearPreviewObjectUrl();
+        previewObjectUrl = URL.createObjectURL(file);
+        imagePreview.src = previewObjectUrl;
         imagePreview.style.display = "block";
         markDirty(card, saveMsg);
       });
@@ -617,14 +727,17 @@
 
         const newName    = fName.querySelector("input").value.trim();
         const newVariant = fVariant.querySelector("input").value.trim();
-        const newPrice   = parseInt(fPrice.querySelector("input").value) || 0;
-        const newCompare = parseInt(fCompare.querySelector("input").value) || 0;
+        const rawPrice   = fPrice.querySelector("input").value.trim();
+        const rawCompare = fCompare.querySelector("input").value.trim();
+        const newPrice   = rawPrice === "" ? NaN : Number(rawPrice);
+        const newCompare = rawCompare === "" ? 0 : Number(rawCompare);
         const newActive  = toggleInput.checked;
         const newTag     = tagSel.value || null;
         const newCategory = categorySel.value;
 
         if (!newName) { showMsg(saveMsg, "Nama produk wajib diisi.", "err"); saveBtn.disabled = false; saveBtn.textContent = "Simpan"; return; }
-        if (newPrice < 0) { showMsg(saveMsg, "Harga tidak valid.", "err"); saveBtn.disabled = false; saveBtn.textContent = "Simpan"; return; }
+        if (!Number.isInteger(newPrice) || newPrice < 0) { showMsg(saveMsg, "Harga wajib diisi dengan angka bulat minimal 0.", "err"); saveBtn.disabled = false; saveBtn.textContent = "Simpan"; return; }
+        if (!Number.isInteger(newCompare) || newCompare < 0) { showMsg(saveMsg, "Harga coret harus berupa angka bulat minimal 0.", "err"); saveBtn.disabled = false; saveBtn.textContent = "Simpan"; return; }
 
         const { error } = await client.rpc("update_menu_variant", {
           p_variant_id:    item.id,
@@ -658,13 +771,21 @@
                 const { data: publicUrl } = client.storage.from("menu-images").getPublicUrl(path);
                 const imageResult = await client.rpc("update_menu_variant_image", { p_variant_id: item.id, p_image_url: publicUrl.publicUrl });
                 imageError = imageResult.error;
-                if (!imageError) item.image_url = publicUrl.publicUrl;
+                if (!imageError) {
+                  item.image_url = publicUrl.publicUrl;
+                  imageInput.value = "";
+                  clearPreviewObjectUrl();
+                  imagePreview.src = publicUrl.publicUrl;
+                }
               }
             }
           } else if (!categoryError && pendingImageRemove) {
             const imageResult = await client.rpc("update_menu_variant_image", { p_variant_id: item.id, p_image_url: "" });
             imageError = imageResult.error;
-            if (!imageError) item.image_url = "";
+            if (!imageError) {
+              item.image_url = "";
+              pendingImageRemove = false;
+            }
           }
         }
 
@@ -688,6 +809,7 @@
           // Update display
           prodName.textContent = newName;
           varLabel.textContent = newVariant || "—";
+          updateTagBadge(newTag);
           showMsg(saveMsg, "✓ Tersimpan", "ok");
           card.classList.remove("dirty");
           card.classList.add("saved");

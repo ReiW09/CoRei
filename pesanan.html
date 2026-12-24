@@ -56,16 +56,17 @@ li{padding:2px 0}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
 <script>
-// ===== ISI DUA BARIS INI =====
-var SUPABASE_URL='https://jxobibhyboralwephbij.supabase.co';      // contoh: https://abcdefgh.supabase.co
-var SUPABASE_ANON_KEY='sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI';    // anon / publishable key, BUKAN service_role
-// =============================
+// Konfigurasi diambil dari supabase-config.js
+var SUPABASE_URL=window.COREI_SUPABASE_URL||'';
+var SUPABASE_ANON_KEY=window.COREI_SUPABASE_ANON_KEY||'';
 
 (function(){
+  try{var savedTheme=localStorage.getItem('corei_theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.setAttribute('data-theme',savedTheme)}catch(e){}
   var $=function(id){return document.getElementById(id)};
   var db=null;
-  try{if(SUPABASE_URL.indexOf('http')===0)db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}
+  try{if(SUPABASE_URL.indexOf('http')===0&&SUPABASE_ANON_KEY)db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}
   var SIAP=['siap','selesai'];   // status yang berarti kopi sudah jadi
   var order=null,game=null,poll=null;
   var qs=new URLSearchParams(location.search);
@@ -75,11 +76,25 @@ var SUPABASE_ANON_KEY='sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI';    // an
 
   function setStatus(s){
     var siap=SIAP.indexOf(s)>-1;
-    $('chip').textContent=siap?'Siap diambil':(s==='baru'?'Diterima':'Diproses');
+    var batal=s==='batal';
+    $('chip').textContent=batal?'Dibatalkan':(siap?'Siap diambil':(s==='baru'?'Diterima':'Diproses'));
     $('chip').className='chip'+(siap?' siap':'');
+    if(batal){
+      var r=$('ready');
+      r.textContent='Pesanan ini dibatalkan. Silakan hubungi kasir.';
+      r.style.background='#c0392b';
+      r.style.color='#fff';
+      r.classList.remove('hidden');
+      $('what').textContent='Antrean #'+String(order.queue_number).padStart(3,'0')+' · dibatalkan';
+      if(game)game.halt('Pesanan dibatalkan');
+      if(poll){clearInterval(poll);poll=null}
+      return;
+    }
     if(siap){
       var r=$('ready');
       r.textContent='Kopimu sudah jadi, silakan diambil! ☕';
+      r.style.background='';
+      r.style.color='';
       r.classList.remove('hidden');
       $('what').textContent='Antrean #'+String(order.queue_number).padStart(3,'0')+' · sudah siap';
       if(game)game.halt();
@@ -116,7 +131,7 @@ var SUPABASE_ANON_KEY='sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI';    // an
     game=createGame($('c'),sendScore);
     loadBoard();
     setStatus(o.status);
-    if(SIAP.indexOf(o.status)>-1)return;
+    if(SIAP.indexOf(o.status)>-1||o.status==='batal')return;
     poll=setInterval(function(){cek(function(row){if(row)setStatus(row.status)})},5000);
   }
 
@@ -127,7 +142,7 @@ var SUPABASE_ANON_KEY='sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI';    // an
   // ===== GAME: CoRei Coffee Flap =====
   function createGame(cv,onOver){
     var ctx=cv.getContext('2d'),W=360,H=540,GH=70,GAP=150,PW=56;
-    var bird,pipes,drops,score,state,frame,halted=false,last=0;
+    var bird,pipes,drops,score,state,frame,halted=false,haltMessage='Kopimu sudah jadi ☕',last=0;
     function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
     function reset(){bird={x:90,y:H/2-GH/2,vy:0,r:13};pipes=[];drops=[];score=0;frame=0;state='ready'}
     reset();
@@ -208,15 +223,16 @@ var SUPABASE_ANON_KEY='sb_publishable_W5RbkqXs3oNyvF6ZCPczQg_zFUIL2rI';    // an
         text('Skor '+score,250,18,'#fff');
         text('Ketuk untuk main lagi',290,15,'#fff');
       }
-      if(halted){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);text('Kopimu sudah jadi ☕',H/2,26,'#fff')}
+      if(halted){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);text(haltMessage,H/2,26,'#fff')}
     }
     function loop(t){
       var k=last?Math.min(2.5,(t-last)/16.667):1;last=t;
       if(!halted)update(k);
-      draw();requestAnimationFrame(loop);
+      draw();
+      if(!halted)requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
-    return {halt:function(){halted=true}};
+    return {halt:function(msg){if(msg)haltMessage=msg;halted=true;draw()}};
   }
 })();
 </script>
