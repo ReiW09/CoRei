@@ -1,7 +1,7 @@
 {
-  "name": "CoRei",
-  "short_name": "CoRei",
-  "description": "Menu dan pesan online CoRei",
+  "name": "KOREI",
+  "short_name": "KOREI",
+  "description": "Menu dan pesan online KOREI",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

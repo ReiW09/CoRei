@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kelola Menu — CoRei</title>
+  <title>Kelola Menu — KOREI</title>
   <meta name="theme-color" content="#1B5E52">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,7 +111,7 @@
 <body>
   <main>
     <header class="topbar">
-      <div class="brand"><h1>⚙️ Kelola Menu</h1><p>CoRei · Manajemen varian menu</p></div>
+      <div class="brand"><h1>⚙️ Kelola Menu</h1><p>KOREI · Manajemen varian menu</p></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <button id="theme-btn" class="theme-btn" type="button" title="Ganti tema">🌙</button>
         <a id="back-to-cashier-link" href="kasir.html">← Kembali ke Kasir</a>
@@ -121,7 +121,7 @@
     <!-- Login Panel -->
     <section id="login-panel" class="panel">
       <h2>Masuk staf</h2>
-      <p class="muted">Gunakan akun staf CoRei untuk mengelola menu.</p>
+      <p class="muted">Gunakan akun staf KOREI untuk mengelola menu.</p>
       <form id="login-form">
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="username" required>
@@ -264,14 +264,14 @@
         .select("id")
         .eq("slug", "corei")
         .single();
-      if (cafeError || !cafe) return { ok: false, message: "Kafe CoRei belum ditemukan. Pastikan migrasi Supabase sudah dijalankan." };
+      if (cafeError || !cafe) return { ok: false, message: "Kafe KOREI belum ditemukan. Pastikan migrasi Supabase sudah dijalankan." };
 
       const { data: membership, error: membershipError } = await client.from("cafe_memberships")
         .select("user_id")
         .eq("cafe_id", cafe.id)
         .eq("user_id", userId)
         .maybeSingle();
-      if (membershipError || !membership) return { ok: false, message: "Akun ini belum diberi akses staf CoRei." };
+      if (membershipError || !membership) return { ok: false, message: "Akun ini belum diberi akses staf KOREI." };
 
       return { ok: true };
     }

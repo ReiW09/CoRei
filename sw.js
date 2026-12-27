@@ -1,4 +1,4 @@
-const CACHE = "corei-v5";
+const CACHE = "korei-v6";
 const OFFLINE_URL = "./";
 const SHELL_ASSETS = [
   "./",
@@ -50,13 +50,13 @@ self.addEventListener("fetch", e => {
 
 // ── Push Notification handler ─────────────────────────────────────────────────
 self.addEventListener("push", e => {
-  let data = { title: "CoRei", body: "Ada pesanan baru masuk!" };
+  let data = { title: "KOREI", body: "Ada pesanan baru masuk!" };
   try {
     if (e.data) data = e.data.json();
   } catch (_) {}
 
   e.waitUntil(
-    self.registration.showNotification(data.title || "CoRei Kasir", {
+    self.registration.showNotification(data.title || "KOREI Kasir", {
       body: data.body || "Pesanan baru masuk!",
       icon: "./icon-192.png",
       badge: "./icon-192.png",

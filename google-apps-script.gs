@@ -1,5 +1,5 @@
 /**
- * Google Apps Script untuk CoRei.
+ * Google Apps Script untuk KOREI.
  * Pasang sebagai Web App pada spreadsheet yang menerima pesanan dan membership,
  * lalu gunakan URL deployment /exec pada SHEET_URL.
  */

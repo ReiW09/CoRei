@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kasir & Dapur — CoRei</title>
+  <title>Kasir & Dapur — KOREI</title>
   <meta name="theme-color" content="#1B5E52">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@
 <body>
   <main>
     <header class="topbar">
-      <div class="brand"><h1>Kasir & Dapur</h1><p>CoRei · Pesanan dari pelanggan</p></div>
+      <div class="brand"><h1>Kasir & Dapur</h1><p>KOREI · Pesanan dari pelanggan</p></div>
       <div style="display:flex;gap:12px;align-items:center">
         <a href="menu-admin.html">⚙️ Kelola Menu</a>
         <a href="./">← Menu pelanggan</a>
@@ -88,7 +88,7 @@
     </header>
     <section id="login-panel" class="panel">
       <h2>Masuk staf</h2>
-      <p class="muted">Gunakan akun staf CoRei yang dibuat di Supabase.</p>
+      <p class="muted">Gunakan akun staf KOREI yang dibuat di Supabase.</p>
       <form id="login-form">
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="username" required>
@@ -128,7 +128,7 @@
       <div id="report-modal" class="report-modal" role="dialog" aria-modal="true">
         <div class="report-content">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h2 style="margin:0;font-size:20px;">Laporan Penjualan CoRei</h2>
+            <h2 style="margin:0;font-size:20px;">Laporan Penjualan KOREI</h2>
             <button type="button" onclick="closeReportModal()" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);">&times;</button>
           </div>
           <p class="small" style="margin:4px 0 10px;">Ringkasan transaksi dari daftar pesanan kasir</p>
@@ -329,7 +329,7 @@
       });
 
       printArea.innerHTML = `
-        <div class="r-center r-bold" style="font-size:17px; letter-spacing:1px; margin-bottom:2px;">COREI COFFEE</div>
+        <div class="r-center r-bold" style="font-size:17px; letter-spacing:1px; margin-bottom:2px;">KOREI COFFEE</div>
         <div class="r-center" style="font-size:11px; font-weight:bold; margin-bottom:6px;">TIKET PESANAN DAPUR / BARISTA</div>
         <div class="r-line"></div>
         <div class="r-flex" style="font-size:14px; font-weight:bold;">
@@ -368,7 +368,7 @@
       });
 
       printArea.innerHTML = `
-        <div class="r-center r-bold" style="font-size:15px;letter-spacing:1px;">COREI CAFE</div>
+        <div class="r-center r-bold" style="font-size:15px;letter-spacing:1px;">KOREI CAFE</div>
         <div class="r-center" style="font-size:10px;margin-bottom:4px;">Pesanan Kasir & Dapur</div>
         <div class="r-line"></div>
         <div class="r-flex"><span>Antrean: <strong style="font-size:14px;">${escapeHtml(queue)}</strong></span><span>${escapeHtml(dateStr)}</span></div>
@@ -618,7 +618,7 @@
         .eq("slug", "corei")
         .single();
       if (cafeError || !cafe) {
-        showError("Kafe CoRei belum ditemukan. Pastikan migrasi Supabase sudah dijalankan.");
+        showError("Kafe KOREI belum ditemukan. Pastikan migrasi Supabase sudah dijalankan.");
         return;
       }
       const { data: membership, error: membershipError } = await client.from("cafe_memberships")
@@ -627,7 +627,7 @@
         .eq("user_id", userId)
         .maybeSingle();
       if (membershipError || !membership) {
-        showError("Akun ini belum diberi akses staf CoRei.");
+        showError("Akun ini belum diberi akses staf KOREI.");
         await client.auth.signOut();
         return;
       }
@@ -817,7 +817,7 @@
         const perm = await Notification.requestPermission();
         updatePushBtn(perm);
         if (perm === "granted") {
-          new Notification("CoRei Kasir", {
+          new Notification("KOREI Kasir", {
             body: "Notifikasi pesanan baru aktif! 🎉",
             icon: "./icon-192.png"
           });
@@ -828,7 +828,7 @@
     function sendBrowserNotification(order) {
       if (Notification.permission !== "granted") return;
       const queue = "#" + String(order.queue_number).padStart(3, "0");
-      new Notification("Pesanan Baru " + queue + " — CoRei", {
+      new Notification("Pesanan Baru " + queue + " — KOREI", {
         body: order.customer_name + " memesan " + (order.items || []).length + " item · " + formatRupiah(order.total),
         icon: "./icon-192.png",
         tag: "order-" + order.public_id,
@@ -1073,7 +1073,7 @@
       const link = document.createElement("a");
       const downloadUrl = URL.createObjectURL(new Blob(["\uFEFF" + csvRows.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }));
       link.href = downloadUrl;
-      link.setAttribute("download", "Laporan_Penjualan_CoRei_" + new Date().toISOString().slice(0, 10) + ".csv");
+      link.setAttribute("download", "Laporan_Penjualan_KOREI_" + new Date().toISOString().slice(0, 10) + ".csv");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

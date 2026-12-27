@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CoRei — Coffee & Eatery</title>
-  <meta name="description" content="Menu digital dan pemesanan online CoRei. Pesan kopi favoritmu lebih cepat tanpa antre.">
+  <title>KOREI — Coffee & Eatery</title>
+  <meta name="description" content="Menu digital dan pemesanan online KOREI. Pesan kopi favoritmu lebih cepat tanpa antre.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="CoRei">
+  <meta name="apple-mobile-web-app-title" content="KOREI">
 
   <!-- Google Fonts: Plus Jakarta Sans & Bricolage Grotesque -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1065,9 +1065,9 @@
     <!-- Cafe Header -->
     <header class="cafe-header">
       <div class="cafe-brand">
-        <div class="cafe-avatar">CR</div>
+        <div class="cafe-avatar">KR</div>
         <div class="cafe-title">
-          <h1>CoRei</h1>
+          <h1>KOREI</h1>
           <p>
             <span class="badge-status">Buka</span>
             <span>· Kopi & Cerita</span>
@@ -1125,7 +1125,7 @@
   <div class="modal-overlay" id="membership-modal" onclick="closeMembershipModal(event)" style="z-index:120">
     <div class="qr-modal" onclick="event.stopPropagation()" style="max-width:420px">
       <div class="drawer-header">
-        <h3>Membership CoRei</h3>
+        <h3>Membership KOREI</h3>
         <button type="button" class="drawer-close" onclick="closeMembershipModal()" aria-label="Tutup">✕</button>
       </div>
       <div class="drawer-body">
@@ -1228,8 +1228,8 @@
 
           <!-- Dynamic QRIS / Cash Preview -->
           <div id="qris-preview-box" class="qris-card" style="display:none;">
-            <p style="font-weight:700; margin:0 0 8px; font-size:14px;">Scan QRIS CoRei di Bawah</p>
-            <img src="qris.jpg" alt="QRIS CoRei" onerror="this.src='legacy/qris-legacy.jpg'">
+            <p style="font-weight:700; margin:0 0 8px; font-size:14px;">Scan QRIS KOREI di Bawah</p>
+            <img src="qris.jpg" alt="QRIS KOREI" onerror="this.src='legacy/qris-legacy.jpg'">
             <p style="font-size:12px; color:#5C6E67; margin:8px 0 0;">Dapat di-scan dengan semua aplikasi m-Banking & e-Wallet</p>
           </div>
 
@@ -1291,7 +1291,7 @@
       <div id="thanks-qris-container" style="display:none; margin-bottom:20px;">
         <div class="qris-card">
           <p style="font-weight:700; margin:0 0 6px;">Silakan Scan QRIS untuk Pembayaran</p>
-          <img src="qris.jpg" alt="QRIS CoRei" style="max-width:240px;" onerror="this.src='legacy/qris-legacy.jpg'">
+          <img src="qris.jpg" alt="QRIS KOREI" style="max-width:240px;" onerror="this.src='legacy/qris-legacy.jpg'">
           <p style="font-size:12px; color:#5C6E67; margin:6px 0 0;">Tunjukkan bukti bayar saat mengambil pesanan.</p>
         </div>
       </div>
@@ -1324,7 +1324,7 @@
   <!-- ==================== QR MODAL ==================== -->
   <div class="modal-overlay" id="qr-modal" onclick="closeQrModal(event)">
     <div class="qr-modal" onclick="event.stopPropagation()">
-      <h3 style="margin:0 0 6px;">QR Code Meja CoRei</h3>
+      <h3 style="margin:0 0 6px;">QR Code Meja KOREI</h3>
       <p style="font-size:12px; color:#5C6E67; margin:0 0 16px;">Scan dengan kamera HP untuk langsung membuka menu ini.</p>
       <div id="qr-display" style="padding:10px; background:#fff; border-radius:12px; display:inline-block; border:1px solid #E2E8E5;">
         <img id="qr-img-tag" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Freiw09.github.io%2FCoRei%2F" alt="QR Code" style="display:block; width:200px; height:200px;">
@@ -1338,7 +1338,7 @@
   <!-- Hidden Printable Receipt Template -->
   <div id="printable-receipt" style="display:none;">
     <div style="text-align:center;">
-      <h2 style="margin:0;">CoRei Coffee</h2>
+      <h2 style="margin:0;">KOREI Coffee</h2>
       <p style="margin:2px 0;">Jl. Kopi Sejati No. 1</p>
       <p>================================</p>
     </div>
@@ -1422,7 +1422,7 @@
         id: "aren",
         category: "Kopi",
         name: "Aren",
-        description: "Kopi susu dengan gula aren, rasa otentik khas CoRei",
+        description: "Kopi susu dengan gula aren, rasa otentik khas KOREI",
         tag: "Promo",
         image: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=300&auto=format&fit=crop&q=80",
         variants: [
@@ -2048,7 +2048,7 @@
 
     // Generate formatted WhatsApp message matching Section 2
     function buildWhatsAppText(customerName, paymentMethod, items, total, tableLabel) {
-      let lines = `Halo CoRei, saya mau pesan:\n`;
+      let lines = `Halo KOREI, saya mau pesan:\n`;
       lines += `Nama: ${customerName}\n`;
       if (tableLabel) {
         lines += `Meja: ${tableLabel}\n`;
@@ -2303,7 +2303,7 @@
       if (announce && status === "siap") {
         playReadySoundAndVibrate();
         if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("Pesanan CoRei siap diambil", {
+          new Notification("Pesanan KOREI siap diambil", {
             body: `Nomor antrean ${lastCompletedOrder?.queueNumber || ""}`,
             icon: "icon-192.png"
           });
@@ -2641,9 +2641,9 @@
     .game-overlay-bar button{border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
     .game-overlay iframe{flex:1;width:100%;border:0;background:var(--bg)}
   </style>
-  <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-label="Game CoRei">
-    <div class="game-overlay-bar"><span>CoRei Coffee Flap</span><button type="button" onclick="closeCoReiGame()">Tutup</button></div>
-    <iframe id="game-frame" title="Game CoRei" src="about:blank"></iframe>
+  <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-label="Game KOREI">
+    <div class="game-overlay-bar"><span>KOREI Coffee Flap</span><button type="button" onclick="closeCoReiGame()">Tutup</button></div>
+    <iframe id="game-frame" title="Game KOREI" src="about:blank"></iframe>
   </div>
   <script>
     const COREI_GAME_URL = "pesanan.html";

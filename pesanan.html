@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pesanan CoRei</title>
+<title>Pesanan KOREI</title>
 <style>
 :root{color-scheme:light dark;--sky:#bfe3f2;--card:#f6fbfd;--ink:#17323d;--pipe:#2f9e6e;--pipe2:#1f7a52;--ground:#d9c48a;--muted:#3e6676;--accent:#8a4b1f;--onaccent:#fff;--ok:#1d7a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#15293a;--card:#1d3548;--ink:#e8f1f5;--pipe:#3fb883;--pipe2:#2a8a61;--ground:#4a4330;--muted:#9bb5c1;--accent:#e0a064;--onaccent:#1b1208;--ok:#6fd9a0}}
@@ -32,12 +32,12 @@ li{padding:2px 0}
 </head>
 <body>
 <main>
-  <h1>CoRei ☕</h1>
+  <h1>KOREI ☕</h1>
   <p class="sub">Main dulu sambil menunggu kopimu.</p>
 
   <section id="formView" class="card">
     <b>Link pesanan tidak ditemukan.</b>
-    <p class="sub" style="margin:6px 0 0">Buka halaman ini lewat link pesananmu di web CoRei.</p>
+    <p class="sub" style="margin:6px 0 0">Buka halaman ini lewat link pesananmu di web KOREI.</p>
     <div id="msg" role="alert"></div>
   </section>
 
@@ -47,7 +47,7 @@ li{padding:2px 0}
       <div><b id="who"></b><br><span id="what" class="sub" style="margin:0"></span></div>
       <span id="chip" class="chip">Diproses</span>
     </div>
-    <canvas id="c" width="360" height="540" aria-label="Game CoRei Coffee Flap"></canvas>
+    <canvas id="c" width="360" height="540" aria-label="Game KOREI Coffee Flap"></canvas>
     <div class="card" style="margin-top:14px">
       <b>Skor tertinggi</b>
       <ol id="board"><li>Memuat…</li></ol>
@@ -139,7 +139,7 @@ var SUPABASE_ANON_KEY=window.COREI_SUPABASE_ANON_KEY||'';
   else if(!id){showMsg('Tidak ada kode pesanan di link.')}
   else{cek(function(row,err){if(row)startOrderView(row);else showMsg(err?'Gagal membaca pesanan: '+err.message:'Pesanan tidak ditemukan. Cek lagi link-nya.')})}
 
-  // ===== GAME: CoRei Coffee Flap =====
+  // ===== GAME: KOREI Coffee Flap =====
   function createGame(cv,onOver){
     var ctx=cv.getContext('2d'),W=360,H=540,GH=70,GAP=150,PW=56;
     var bird,pipes,drops,score,state,frame,halted=false,haltMessage='Kopimu sudah jadi ☕',last=0;
@@ -190,9 +190,9 @@ var SUPABASE_ANON_KEY=window.COREI_SUPABASE_ANON_KEY||'';
         ctx.fillStyle=pc;ctx.fillRect(p.x,0,PW,p.top);ctx.fillRect(p.x,p.top+GAP,PW,H-GH-p.top-GAP);
         ctx.fillStyle=pc2;ctx.fillRect(p.x-4,p.top-18,PW+8,18);ctx.fillRect(p.x-4,p.top+GAP,PW+8,18);
         ctx.fillStyle='#fff';ctx.font='bold 22px "Trebuchet MS",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-        if(p.top-18>=80){ctx.save();ctx.translate(p.x+PW/2,(p.top-18)/2);ctx.rotate(-Math.PI/2);ctx.fillText('CoRei',0,0);ctx.restore()}
+        if(p.top-18>=80){ctx.save();ctx.translate(p.x+PW/2,(p.top-18)/2);ctx.rotate(-Math.PI/2);ctx.fillText('KOREI',0,0);ctx.restore()}
         var lowH=H-GH-p.top-GAP-18;
-        if(lowH>=80){ctx.save();ctx.translate(p.x+PW/2,p.top+GAP+18+lowH/2);ctx.rotate(-Math.PI/2);ctx.fillText('CoRei',0,0);ctx.restore()}
+        if(lowH>=80){ctx.save();ctx.translate(p.x+PW/2,p.top+GAP+18+lowH/2);ctx.rotate(-Math.PI/2);ctx.fillText('KOREI',0,0);ctx.restore()}
         ctx.textBaseline='alphabetic';
       });
       ctx.fillStyle=gc;ctx.fillRect(0,H-GH,W,GH);

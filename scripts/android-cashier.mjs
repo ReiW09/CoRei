@@ -6,7 +6,7 @@ const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const customerProject = join(projectRoot, "android");
 const cashierProject = join(projectRoot, "android-kasir");
 const cashierAppId = "id.corei.cashier";
-const cashierAppName = "CoRei Kasir";
+const cashierAppName = "KOREI Kasir";
 const webRoot = join(projectRoot, "www-kasir");
 const command = process.argv[2];
 
@@ -39,8 +39,8 @@ if (command === "add") {
 
   const stringsPath = join(cashierProject, "app", "src", "main", "res", "values", "strings.xml");
   let strings = await readFile(stringsPath, "utf8");
-  strings = strings.replace('<string name="app_name">CoRei</string>', `<string name="app_name">${cashierAppName}</string>`)
-    .replace('<string name="title_activity_main">CoRei</string>', `<string name="title_activity_main">${cashierAppName}</string>`)
+  strings = strings.replace('<string name="app_name">KOREI</string>', `<string name="app_name">${cashierAppName}</string>`)
+    .replace('<string name="title_activity_main">KOREI</string>', `<string name="title_activity_main">${cashierAppName}</string>`)
     .replaceAll("id.corei.customer", cashierAppId);
   await writeFile(stringsPath, strings);
 
