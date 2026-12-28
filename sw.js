@@ -1,4 +1,4 @@
-const CACHE = "korei-v7";
+const CACHE = "korei-v8";
 const OFFLINE_URL = "./";
 const SHELL_ASSETS = [
   "./",

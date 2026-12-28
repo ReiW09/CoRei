@@ -17,7 +17,7 @@
   <!-- Google Fonts: Plus Jakarta Sans & Bricolage Grotesque -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Cormorant+Garamond:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -1059,9 +1059,169 @@
         color: #000;
       }
     }
+    /* Splash Screen KOREI */
+    #korei-splash {
+      --sp-bg: #F0ECE3;
+      --sp-ink: #171210;
+      --sp-kopi: #8B5433;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--sp-bg);
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #korei-splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #korei-splash button {
+      all: unset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #korei-splash button:focus-visible {
+      outline: 2px solid var(--sp-kopi);
+      outline-offset: -6px;
+    }
+    #korei-splash svg {
+      width: min(92%, 460px);
+      max-height: 92%;
+      overflow: visible;
+      font-family: 'Cormorant Garamond', Garamond, serif;
+      font-weight: 500;
+    }
+    #korei-splash .sp-arc {
+      fill: none;
+      stroke: var(--sp-ink);
+      stroke-width: 19;
+      stroke-linecap: round;
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    #korei-splash.go .sp-arc { animation: sp-gambar 0.8s cubic-bezier(.6,0,.2,1) forwards; }
+    #korei-splash.go .sp-a1 { animation-delay: 0.65s; }
+    #korei-splash.go .sp-a2 { animation-delay: 0.85s; }
+    #korei-splash.go .sp-a3 { animation-delay: 1.05s; }
+    @keyframes sp-gambar {
+      0% { opacity: 0; stroke-dashoffset: 1; }
+      1% { opacity: 1; }
+      100% { opacity: 1; stroke-dashoffset: 0; }
+    }
+    #korei-splash .sp-biji {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    #korei-splash.go .sp-biji {
+      animation: sp-jatuh 0.7s cubic-bezier(.3,1.4,.5,1) 0.1s forwards, sp-hormat 1s ease-in-out 2.5s;
+    }
+    @keyframes sp-jatuh {
+      from { opacity: 0; translate: 0 -90px; scale: 0.6; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
+    }
+    /* "rei": biji membungkuk memberi hormat */
+    @keyframes sp-hormat {
+      0%, 100% { transform: none; }
+      40%, 60% { transform: rotate(18deg) scaleY(0.9); }
+    }
+    #korei-splash .sp-huruf {
+      fill: var(--sp-ink);
+      font-size: 146px;
+      text-anchor: middle;
+      opacity: 0;
+    }
+    #korei-splash.go .sp-huruf {
+      animation: sp-naik 0.7s ease-out forwards;
+      animation-delay: calc(1.6s + var(--i) * 0.1s);
+    }
+    #korei-splash .sp-slogan {
+      fill: var(--sp-kopi);
+      font-size: 43px;
+      text-anchor: middle;
+      opacity: 0;
+    }
+    #korei-splash.go .sp-slogan {
+      animation: sp-naik 0.9s ease-out 2.4s forwards;
+    }
+    @keyframes sp-naik {
+      from { opacity: 0; translate: 0 22px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #korei-splash.go .sp-arc,
+      #korei-splash.go .sp-biji,
+      #korei-splash.go .sp-huruf,
+      #korei-splash.go .sp-slogan {
+        animation: none;
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div id="korei-splash" aria-label="Animasi pembuka KOREI">
+    <button type="button" id="korei-splash-btn" aria-label="Lewati animasi pembuka">
+      <svg viewBox="140 220 720 650" role="img" aria-label="Korei. Tiga tangan, satu rasa hormat.">
+        <path class="sp-arc sp-a1" pathLength="1" d="M441 428A59 59 0 0 1 559 428"/>
+        <path class="sp-arc sp-a2" pathLength="1" d="M391 428A109 109 0 0 1 609 428"/>
+        <path class="sp-arc sp-a3" pathLength="1" d="M340.5 428A159.5 159.5 0 0 1 659.5 428"/>
+        <g class="sp-biji">
+          <ellipse cx="500" cy="493" rx="31" ry="43" transform="rotate(20 500 493)" fill="#8B5433"/>
+          <path d="M524 455C500 463 507 480 501 494C493 512 500 523 476 532" fill="none" stroke="#F0ECE3" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <text class="sp-huruf" style="--i:0" x="228" y="728">K</text>
+        <text class="sp-huruf" style="--i:1" x="368" y="728">O</text>
+        <text class="sp-huruf" style="--i:2" x="526" y="728">R</text>
+        <text class="sp-huruf" style="--i:3" x="680" y="728">E</text>
+        <text class="sp-huruf" style="--i:4" x="798" y="728">I</text>
+        <text class="sp-slogan" x="500" y="836">Tiga tangan, satu rasa hormat.</text>
+      </svg>
+    </button>
+  </div>
+  <script>
+    (function() {
+      const splash = document.getElementById("korei-splash");
+      if (!splash) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("pesanan")) {
+        splash.remove();
+        return;
+      }
+      let closed = false;
+      let timer = null;
+      function closeSplash() {
+        if (closed) return;
+        closed = true;
+        clearTimeout(timer);
+        splash.classList.add("hide");
+        setTimeout(() => splash.remove(), 650);
+      }
+      splash.addEventListener("click", closeSplash);
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fontsReady, new Promise(r => setTimeout(r, 1200))]).then(() => {
+        if (closed) return;
+        void splash.offsetWidth;
+        splash.classList.add("go");
+        timer = setTimeout(closeSplash, reduced ? 700 : 3800);
+      });
+    })();
+  </script>
 
   <!-- ==================== VIEW 1: CUSTOMER VIEW ==================== -->
   <main class="app-container" id="view-customer">
