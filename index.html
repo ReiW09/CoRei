@@ -203,19 +203,23 @@
       gap: 14px;
     }
     .cafe-avatar {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: var(--radius-md);
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: #F1ECE3;
+      border: 1px solid var(--line);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
       box-shadow: var(--shadow-md);
       flex-shrink: 0;
+    }
+    .cafe-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .cafe-title h1 {
       margin: 0;
@@ -1065,7 +1069,7 @@
     <!-- Cafe Header -->
     <header class="cafe-header">
       <div class="cafe-brand">
-        <div class="cafe-avatar">KR</div>
+        <div class="cafe-avatar"><img src="icon-192.png" alt="Logo KOREI"></div>
         <div class="cafe-title">
           <h1>KOREI</h1>
           <p>
