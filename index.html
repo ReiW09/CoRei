@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#1B5E52">
+  <meta name="theme-color" content="#8B5433">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -21,27 +21,27 @@
 
   <style>
     :root {
-      --bg: #F8FAF9;
-      --surface: #FFFFFF;
-      --surface-subtle: #F1F5F3;
-      --ink: #14211D;
-      --ink-muted: #5C6E67;
-      --line: #E2E8E5;
-      --accent: #1B5E52;
-      --accent-hover: #154D43;
-      --accent-subtle: #E8F3F0;
+      --bg: #F0ECE3;
+      --surface: #FAF8F4;
+      --surface-subtle: #E8E1D6;
+      --ink: #171210;
+      --ink-muted: #6E625A;
+      --line: #DFD7CB;
+      --accent: #8B5433;
+      --accent-hover: #6F4125;
+      --accent-subtle: #F2E6DC;
       --accent-ink: #FFFFFF;
-      --promo: #E18700;
-      --promo-bg: #FEF3E2;
-      --promo-ink: #7A4400;
+      --promo: #B86B1A;
+      --promo-bg: #FBF0E2;
+      --promo-ink: #6D3D0D;
       --wa: #128C7E;
-      --danger: #D9383A;
-      --danger-bg: #FDE8E8;
-      --success: #16A34A;
-      --success-bg: #DCFCE7;
-      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
-      --shadow-md: 0 4px 12px -2px rgba(20,33,29,0.08), 0 2px 6px -1px rgba(20,33,29,0.04);
-      --shadow-lg: 0 12px 28px -6px rgba(20,33,29,0.12), 0 4px 12px -2px rgba(20,33,29,0.06);
+      --danger: #C93B3B;
+      --danger-bg: #FBE9E9;
+      --success: #2F7D4A;
+      --success-bg: #E3F3E8;
+      --shadow-sm: 0 1px 2px 0 rgba(23,18,16,0.05);
+      --shadow-md: 0 4px 12px -2px rgba(23,18,16,0.08), 0 2px 6px -1px rgba(23,18,16,0.04);
+      --shadow-lg: 0 12px 28px -6px rgba(23,18,16,0.12), 0 4px 12px -2px rgba(23,18,16,0.06);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -108,24 +108,24 @@
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0D1614;
-        --surface: #15221F;
-        --surface-subtle: #1C2D29;
-        --ink: #EEF4F1;
-        --ink-muted: #8FA49C;
-        --line: #263832;
-        --accent: #5CC8AF;
-        --accent-hover: #4EB69E;
-        --accent-subtle: #132D26;
-        --accent-ink: #0A1412;
-        --promo: #FBBF24;
-        --promo-bg: #352605;
-        --promo-ink: #FDE68A;
+        --bg: #14100E;
+        --surface: #1E1815;
+        --surface-subtle: #29211C;
+        --ink: #F2ECE4;
+        --ink-muted: #A8998D;
+        --line: #382D26;
+        --accent: #C98C63;
+        --accent-hover: #B87A51;
+        --accent-subtle: #2E2119;
+        --accent-ink: #14100E;
+        --promo: #E8A64B;
+        --promo-bg: #352512;
+        --promo-ink: #F6D29E;
         --wa: #25D366;
         --danger: #F87171;
-        --danger-bg: #391515;
-        --success: #34D399;
-        --success-bg: #0E3426;
+        --danger-bg: #391919;
+        --success: #58B979;
+        --success-bg: #152E1E;
         --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.4);
         --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.5);
         --shadow-lg: 0 12px 28px -6px rgba(0,0,0,0.6);
@@ -134,24 +134,24 @@
     }
 
     :root[data-theme="dark"] {
-      --bg: #0D1614;
-      --surface: #15221F;
-      --surface-subtle: #1C2D29;
-      --ink: #EEF4F1;
-      --ink-muted: #8FA49C;
-      --line: #263832;
-      --accent: #5CC8AF;
-      --accent-hover: #4EB69E;
-      --accent-subtle: #132D26;
-      --accent-ink: #0A1412;
-      --promo: #FBBF24;
-      --promo-bg: #352605;
-      --promo-ink: #FDE68A;
+      --bg: #14100E;
+      --surface: #1E1815;
+      --surface-subtle: #29211C;
+      --ink: #F2ECE4;
+      --ink-muted: #A8998D;
+      --line: #382D26;
+      --accent: #C98C63;
+      --accent-hover: #B87A51;
+      --accent-subtle: #2E2119;
+      --accent-ink: #14100E;
+      --promo: #E8A64B;
+      --promo-bg: #352512;
+      --promo-ink: #F6D29E;
       --wa: #25D366;
       --danger: #F87171;
-      --danger-bg: #391515;
-      --success: #34D399;
-      --success-bg: #0E3426;
+      --danger-bg: #391919;
+      --success: #58B979;
+      --success-bg: #152E1E;
       color-scheme: dark;
     }
 
@@ -301,7 +301,7 @@
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(27, 94, 82, 0.25);
+      box-shadow: 0 2px 8px rgba(139, 84, 51, 0.28);
     }
 
     /* Product Cards */
@@ -559,7 +559,7 @@
       bottom: 0;
       z-index: 45;
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      background: linear-gradient(to top, var(--bg) 80%, rgba(248,250,249,0));
+      background: linear-gradient(to top, var(--bg) 80%, transparent);
       pointer-events: none;
       display: flex;
       justify-content: center;
@@ -583,7 +583,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 24px -4px rgba(27, 94, 82, 0.4);
+      box-shadow: 0 10px 24px -4px rgba(139, 84, 51, 0.35);
       cursor: pointer;
       font-size: 15px;
       font-weight: 700;
@@ -799,14 +799,14 @@
       border-radius: var(--radius-md);
       padding: 16px;
       text-align: center;
-      color: #14211D;
+      color: #171210;
     }
     .qris-card img {
       width: 100%;
       max-width: 260px;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-sm);
-      border: 1px solid #E2E8E5;
+      border: 1px solid #DFD7CB;
     }
     .cash-instruction-box {
       margin-top: 12px;
@@ -856,7 +856,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(27, 94, 82, 0.35);
+      box-shadow: 0 4px 14px rgba(139, 84, 51, 0.35);
       transition: all 0.2s;
     }
     .btn-submit-order:hover {
@@ -1036,7 +1036,7 @@
     .qr-modal {
       text-align: center;
       background: #FFFFFF;
-      color: #14211D;
+      color: #171210;
       padding: 24px;
       border-radius: var(--radius-lg);
       max-width: 320px;
@@ -1394,7 +1394,7 @@
           <div id="qris-preview-box" class="qris-card" style="display:none;">
             <p style="font-weight:700; margin:0 0 8px; font-size:14px;">Scan QRIS KOREI di Bawah</p>
             <img src="qris.jpg" alt="QRIS KOREI" onerror="this.src='legacy/qris-legacy.jpg'">
-            <p style="font-size:12px; color:#5C6E67; margin:8px 0 0;">Dapat di-scan dengan semua aplikasi m-Banking & e-Wallet</p>
+            <p style="font-size:12px; color:#6E625A; margin:8px 0 0;">Dapat di-scan dengan semua aplikasi m-Banking & e-Wallet</p>
           </div>
 
           <div id="cash-preview-box" class="cash-instruction-box" style="display:none;">
@@ -1456,7 +1456,7 @@
         <div class="qris-card">
           <p style="font-weight:700; margin:0 0 6px;">Silakan Scan QRIS untuk Pembayaran</p>
           <img src="qris.jpg" alt="QRIS KOREI" style="max-width:240px;" onerror="this.src='legacy/qris-legacy.jpg'">
-          <p style="font-size:12px; color:#5C6E67; margin:6px 0 0;">Tunjukkan bukti bayar saat mengambil pesanan.</p>
+          <p style="font-size:12px; color:#6E625A; margin:6px 0 0;">Tunjukkan bukti bayar saat mengambil pesanan.</p>
         </div>
       </div>
 
@@ -1489,8 +1489,8 @@
   <div class="modal-overlay" id="qr-modal" onclick="closeQrModal(event)">
     <div class="qr-modal" onclick="event.stopPropagation()">
       <h3 style="margin:0 0 6px;">QR Code Meja KOREI</h3>
-      <p style="font-size:12px; color:#5C6E67; margin:0 0 16px;">Scan dengan kamera HP untuk langsung membuka menu ini.</p>
-      <div id="qr-display" style="padding:10px; background:#fff; border-radius:12px; display:inline-block; border:1px solid #E2E8E5;">
+      <p style="font-size:12px; color:#6E625A; margin:0 0 16px;">Scan dengan kamera HP untuk langsung membuka menu ini.</p>
+      <div id="qr-display" style="padding:10px; background:#fff; border-radius:12px; display:inline-block; border:1px solid #DFD7CB;">
         <img id="qr-img-tag" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Freiw09.github.io%2FCoRei%2F" alt="QR Code" style="display:block; width:200px; height:200px;">
       </div>
       <div style="margin-top:16px;">
