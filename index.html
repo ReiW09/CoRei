@@ -223,7 +223,7 @@
 
     /* Hero / Header */
     .cafe-header {
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 0 14px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -234,13 +234,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       margin-left: auto;
     }
     .cafe-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
     .cafe-avatar {
       width: 56px;
@@ -314,8 +315,8 @@
       top: 0;
       z-index: 40;
       background: var(--bg);
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 0 12px;
-      margin-bottom: 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 12px;
+      margin: 0 -16px 10px;
       border-bottom: 1px solid var(--line);
     }
     .category-nav {
@@ -417,6 +418,7 @@
       color: var(--ink);
       margin: 0;
       line-height: 1.25;
+      overflow-wrap: break-word;
     }
     .tag-promo {
       background: var(--promo-bg);
@@ -442,6 +444,7 @@
       font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.4;
+      overflow-wrap: break-word;
     }
 
     /* Variants List inside Product */
@@ -471,7 +474,9 @@
     .variant-label-group {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      min-width: 0;
     }
     .variant-name {
       font-size: 14px;
@@ -497,10 +502,13 @@
       background: var(--surface);
       color: var(--accent);
       border: 1.5px solid var(--accent);
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: var(--radius-full);
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -515,6 +523,7 @@
       display: none;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-full);
@@ -1350,12 +1359,34 @@
     }
 
     /* Small-screen polish */
-    @media (max-width: 420px) {
-      .cafe-title h1 { font-size: 28px; }
+    @media (max-width: 480px) {
+      .cafe-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .header-actions {
+        width: 100%;
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .header-actions .theme-toggle-btn {
+        margin-left: auto;
+        width: 36px;
+        height: 36px;
+      }
+      .cafe-title h1 { font-size: 27px; letter-spacing: 0.12em; }
       .cafe-avatar { width: 48px; height: 48px; }
+      .membership-btn {
+        height: 36px;
+        max-width: calc(100% - 48px);
+        padding: 0 12px;
+        font-size: 12.5px;
+      }
       .product-card { padding: 14px; }
       .product-img { width: 68px; height: 68px; }
-      .membership-btn { max-width: 165px; padding: 0 10px; font-size: 12.5px; }
+      .variant-row { padding: 10px; }
       .pay-segment { gap: 8px; }
       .pay-btn { padding: 12px 10px; font-size: 14px; }
     }
